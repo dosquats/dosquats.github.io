@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /install.html
+
+Sitemap: https://dosquatsapp.com/sitemap.xml

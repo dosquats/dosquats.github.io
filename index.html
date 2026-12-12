@@ -7,13 +7,29 @@
 <meta name="description" content="One surprise mission a day: 10 squats in 5 minutes. Your phone counts the reps. Race your friends — skip, and everyone knows. / 1日1回、抜き打ちで届くお題。友だちとスクワットの速さを競うアプリ。">
 <meta property="og:title" content="Do Squats">
 <meta property="og:description" content="Your phone buzzes. Squat with friends — right now.">
-<meta property="og:image" content="https://dosquats.github.io/img/og.png">
-<meta property="og:url" content="https://dosquats.github.io/">
+<meta property="og:image" content="https://dosquatsapp.com/img/og.png">
+<meta property="og:url" content="https://dosquatsapp.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="canonical" href="https://dosquatsapp.com/">
+<link rel="preload" as="image" href="img/share.webp">
 <link rel="stylesheet" href="home.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Do Squats",
+  "operatingSystem": "Android",
+  "applicationCategory": "HealthApplication",
+  "description": "One surprise squat mission a day. 10 squats in 5 minutes, counted by your phone. Race your friends.",
+  "url": "https://dosquatsapp.com/",
+  "image": "https://dosquatsapp.com/img/og.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "inLanguage": ["en", "ja"]
+}
+</script>
 <script>
   // 言語：?lang= → 前に選んだもの → ブラウザの言語（日本語なら ja、それ以外は en）
   (function () {
@@ -74,7 +90,7 @@
         <img data-l="en" src="img/alert-en.webp" alt="" width="640" height="1282">
         <img data-l="ja" src="img/alert-ja.webp" alt="" width="640" height="1282">
       </div>
-      <div class="timer-chip"><span class="bolt">⚡</span> 4:59</div>
+      <div class="timer-chip"><span class="bolt">⚡</span> <span id="timer">4:59</span></div>
     </div>
   </section>
 
@@ -85,6 +101,19 @@
       <span>10 SQUATS</span><i>●</i><span>5 MINUTES</span><i>●</i><span>ONCE A DAY</span><i>●</i><span>NO EXCUSES</span><i>●</i>
     </div>
   </div>
+
+  <!-- ===== WHY ===== -->
+  <section class="section why">
+    <p class="why-text">
+      <span data-l="en">Workout plans die in your notes app.<br><em>A buzz from your friends doesn't.</em></span>
+      <span data-l="ja">ひとりの筋トレは、続かない。<br><em>友だちからの通知なら、やるしかない。</em></span>
+    </p>
+    <div class="why-points">
+      <div><b>⚡</b><p><span data-l="en">No planning. The mission finds you.</span><span data-l="ja">予定はいらない。お題のほうからやって来る。</span></p></div>
+      <div><b>⏱️</b><p><span data-l="en">Under a minute. No gym, no gear.</span><span data-l="ja">1分かからない。ジムも道具もいらない。</span></p></div>
+      <div><b>👀</b><p><span data-l="en">Your friends are watching.</span><span data-l="ja">友だちが見ている。</span></p></div>
+    </div>
+  </section>
 
   <!-- ===== HOW IT WORKS ===== -->
   <section id="how" class="section">
@@ -231,7 +260,7 @@
     <a href="privacy.html#delete"><span data-l="en">Delete account</span><span data-l="ja">アカウントの削除</span></a>
     <a href="mailto:dosquats.support@gmail.com"><span data-l="en">Contact</span><span data-l="ja">お問い合わせ</span></a>
   </nav>
-  <p class="copy">© 2026 Do Squats</p>
+  <p class="copy"><span data-l="en">Made in Japan</span><span data-l="ja">日本でつくっています</span> · © 2026 Do Squats</p>
 </footer>
 
 <script>
@@ -243,9 +272,17 @@
       try { localStorage.setItem('lang', l); } catch (e) {}
     });
   });
+  // トップのタイマー：4:59 から1秒ずつ減る（0:00 になったらまた 4:59 から）
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var left = 299, tEl = document.getElementById('timer');
+    setInterval(function () {
+      left = left > 0 ? left - 1 : 299;
+      tEl.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+    }, 1000);
+  }
   // スクロールで少しずつ表示（動きを減らす設定の人には何もしない）
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    var els = document.querySelectorAll('.step, .card, .beta-box, .faq details');
+    var els = document.querySelectorAll('.why-text, .why-points > div, .step, .card, .beta-box, .faq details');
     els.forEach(function (el) { el.classList.add('reveal'); });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
