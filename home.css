@@ -248,3 +248,18 @@ html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3, html[lang="ja"] .why
 .beta-steps li { display: flex; gap: 14px; align-items: flex-start; color: #e4e4ea; }
 .beta-steps b { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--o); color: #111; display: grid; place-items: center; font-family: var(--display); font-size: 15px; }
 .beta-steps strong { color: var(--o2); }
+
+/* SNS のリンク */
+.follow-label { margin: 34px 0 12px; color: var(--sub); font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+.social { display: flex; flex-wrap: wrap; gap: 10px; }
+.social a {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .03); color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px;
+  transition: border-color .2s, background .2s, transform .15s;
+}
+.social a:hover { border-color: var(--o); background: rgba(255, 122, 26, .08); transform: translateY(-2px); }
+.social svg { width: 20px; height: 20px; }
+.social-sm a { padding: 8px; border-radius: 50%; }
+.social-sm span { display: none; }
+.social-sm svg { width: 18px; height: 18px; }
