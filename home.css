@@ -242,3 +242,9 @@ html[lang="ja"] .why-text { line-height: 1.35; }
 /* 日本語の見出しを、文節の切れ目で改行する（対応しているブラウザだけ） */
 html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3, html[lang="ja"] .why-text, html[lang="ja"] .lead { word-break: auto-phrase; }
 .timer-chip #timer { display: inline-block; min-width: 2.6em; }
+
+/* テスター募集の手順 */
+.beta-steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; max-width: 760px; }
+.beta-steps li { display: flex; gap: 14px; align-items: flex-start; color: #e4e4ea; }
+.beta-steps b { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--o); color: #111; display: grid; place-items: center; font-family: var(--display); font-size: 15px; }
+.beta-steps strong { color: var(--o2); }
