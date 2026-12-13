@@ -18,7 +18,7 @@
 <table>
 <tr><th>情報</th><th>内容</th></tr>
 <tr><td>アカウントの識別子</td><td>本アプリが自動で作るランダムなID（かんたんログイン）。電話番号は集めません。</td></tr>
-<tr><td>引き継ぎの情報（任意）</td><td>「引き継ぎ設定」をした場合だけ、Google アカウントのメールアドレスと Google の利用者ID。機種変更などのときに同じアカウントに戻るためだけに使い、ほかの利用者には見せません。</td></tr>
+<tr><td>引き継ぎの情報（任意）</td><td>「引き継ぎ設定」をした場合だけ、選んだサービスのメールアドレスと利用者ID（Google の場合は Google アカウントのもの、Apple の場合は Apple ID のもの。Apple で「メールを非公開」を選んだ場合は Apple が作る転送用のアドレス）。機種変更などのときに同じアカウントに戻るためだけに使い、ほかの利用者には見せません。</td></tr>
 <tr><td>プロフィール</td><td>利用者が入力した表示名、言語の設定</td></tr>
 <tr><td>地域と利用の状況</td><td>端末のタイムゾーン（例：Asia/Tokyo）と、そこから決まる地域（お題が届く時間帯を決めるため）、最後にアプリを開いた日時、利用規約に同意した日時。位置情報（GPS）は使いません。</td></tr>
 <tr><td>グループの情報</td><td>グループ名、参加しているグループ、招待した・された関係</td></tr>
@@ -52,6 +52,7 @@
 <ul>
 <li><strong>Supabase</strong>（データの保存・ログイン）：Supabase Inc.</li>
 <li><strong>Google ログイン</strong>（引き継ぎ設定をした場合）：Google LLC</li>
+<li><strong>Apple でサインイン</strong>（iPhone で引き継ぎ設定をした場合）：Apple Inc.</li>
 <li><strong>Expo Push Notification Service</strong>（通知の送信）：650 Industries, Inc.</li>
 <li><strong>Firebase Cloud Messaging</strong>（Android への通知の配信）：Google LLC</li>
 <li><strong>Google Play</strong>（有料アイテムの決済。提供を始めた場合）：Google LLC</li>
@@ -92,7 +93,7 @@
 <h2>1. Information we collect</h2>
 <ul>
 <li><strong>Account identifier:</strong> a random ID the App creates automatically (guest sign-in). We do not collect your phone number.</li>
-<li><strong>Account backup (optional):</strong> only if you turn on backup, your Google account email address and Google user ID. They are used only to restore the same account (e.g. on a new phone) and are never shown to other users.</li>
+<li><strong>Account backup (optional):</strong> only if you turn on backup, the email address and user ID of the service you choose (your Google account, or your Apple ID — if you choose "Hide My Email" with Apple, the relay address Apple creates). They are used only to restore the same account (e.g. on a new phone) and are never shown to other users.</li>
 <li><strong>Profile:</strong> the display name you enter and your language setting.</li>
 <li><strong>Region and usage:</strong> your device time zone (e.g. Asia/Tokyo) and the region derived from it (to decide when your missions arrive), when you last opened the App, and when you accepted the Terms. We do not use GPS location.</li>
 <li><strong>Groups:</strong> group names, which groups you belong to, and who invited whom.</li>
@@ -126,6 +127,7 @@
 <ul>
 <li><strong>Supabase</strong> (database and sign-in) — Supabase Inc.</li>
 <li><strong>Google Sign-In</strong> (only if you turn on backup) — Google LLC</li>
+<li><strong>Sign in with Apple</strong> (only if you turn on backup on iPhone) — Apple Inc.</li>
 <li><strong>Expo Push Notification Service</strong> (sending notifications) — 650 Industries, Inc.</li>
 <li><strong>Firebase Cloud Messaging</strong> (delivering notifications on Android) — Google LLC</li>
 <li><strong>Google AdMob</strong> (video ads for "Watch an ad") — Google LLC</li>
