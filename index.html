@@ -3,19 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do Squats — Your phone buzzes. Squat. Right now.</title>
-<meta name="description" content="One surprise mission a day: 10 squats in 5 minutes. Your phone counts the reps. Race your friends — skip, and everyone knows. / 1日1回、抜き打ちで届くお題。友だちとスクワットの速さを競うアプリ。">
+<title>Do Squats — Surprise Squat Challenge with Friends | Daily Workout Habit App</title>
+<meta name="description" content="Your phone buzzes once a day at a random time: 10 squats in 5 minutes. Do Squats counts your reps and ranks you against your friends — skip, and everyone knows. Free beta coming soon on Android.">
 <meta property="og:title" content="Do Squats">
 <meta property="og:description" content="Your phone buzzes. Squat with friends — right now.">
 <meta property="og:image" content="https://dosquatsapp.com/img/og.png">
 <meta property="og:url" content="https://dosquatsapp.com/">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b0c">
-<link rel="icon" href="favicon.png">
-<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://dosquatsapp.com/">
+<link rel="alternate" hreflang="ja" href="https://dosquatsapp.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dosquatsapp.com/">
 <link rel="canonical" href="https://dosquatsapp.com/">
-<link rel="preload" as="image" href="img/share.webp">
-<link rel="stylesheet" href="home.css">
+<link rel="preload" as="image" href="/img/share.webp">
+<link rel="stylesheet" href="/home.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Do Squats",
+  "alternateName": ["DoSquats", "ドゥスクワッツ", "ドゥ・スクワッツ"],
+  "url": "https://dosquatsapp.com/"
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,12 +47,16 @@
 </script>
 <script>
   // 言語：?lang= → 前に選んだもの → ブラウザの言語（日本語なら ja、それ以外は en）
+  // このページの言語（英語ページは en、/ja/ は ja）。トップを日本語の人が開いたら /ja/ へ
+  var PAGE_LANG = 'en';
   (function () {
     var q = new URLSearchParams(location.search).get('lang');
     var saved = null;
     try { saved = localStorage.getItem('lang'); } catch (e) {}
-    var lang = q || saved || ((navigator.language || '').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
-    document.documentElement.lang = lang === 'ja' ? 'ja' : 'en';
+    var want = q || saved || ((navigator.language || '').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
+    if (PAGE_LANG === 'en' && want === 'ja' && !q) { location.replace('/ja/' + location.hash); return; }
+    if (PAGE_LANG === 'ja' && (q === 'en')) { location.replace('/' + location.hash); return; }
+    document.documentElement.lang = PAGE_LANG;
   })();
 </script>
 </head>
@@ -85,11 +103,11 @@
     <div class="hero-visual" aria-hidden="true">
       <div class="glow"></div>
       <div class="phone phone-back">
-        <img src="img/share.webp" alt="" width="640" height="1138" loading="eager">
+        <img src="/img/share.webp" alt="" width="640" height="1138" loading="eager">
       </div>
       <div class="phone phone-front">
-        <img data-l="en" src="img/alert-en.webp" alt="" width="640" height="1282">
-        <img data-l="ja" src="img/alert-ja.webp" alt="" width="640" height="1282">
+        <img data-l="en" src="/img/alert-en.webp" alt="" width="640" height="1282">
+        <img data-l="ja" src="/img/alert-ja.webp" alt="" width="640" height="1282">
       </div>
       <div class="timer-chip"><span class="bolt">⚡</span> <span id="timer">4:59</span></div>
     </div>
@@ -124,8 +142,8 @@
     <ol class="steps">
       <li class="step">
         <div class="step-shot">
-          <img data-l="en" src="img/alert-en.webp" alt="Mission alert screen" width="640" height="1282" loading="lazy">
-          <img data-l="ja" src="img/alert-ja.webp" alt="お題の通知の画面" width="640" height="1282" loading="lazy">
+          <img data-l="en" src="/img/alert-en.webp" alt="Mission alert screen" width="640" height="1282" loading="lazy">
+          <img data-l="ja" src="/img/alert-ja.webp" alt="お題の通知の画面" width="640" height="1282" loading="lazy">
         </div>
         <span class="step-no">01</span>
         <h3><span data-l="en">The alert drops</span><span data-l="ja">お題が届く</span></h3>
@@ -133,8 +151,8 @@
       </li>
       <li class="step">
         <div class="step-shot">
-          <img data-l="en" src="img/count-en.webp" alt="Counting screen" width="640" height="1282" loading="lazy">
-          <img data-l="ja" src="img/count-ja.webp" alt="カウント中の画面" width="640" height="1282" loading="lazy">
+          <img data-l="en" src="/img/count-en.webp" alt="Counting screen" width="640" height="1282" loading="lazy">
+          <img data-l="ja" src="/img/count-ja.webp" alt="カウント中の画面" width="640" height="1282" loading="lazy">
         </div>
         <span class="step-no">02</span>
         <h3><span data-l="en">Your phone counts</span><span data-l="ja">スマホが数える</span></h3>
@@ -142,8 +160,8 @@
       </li>
       <li class="step">
         <div class="step-shot">
-          <img data-l="en" src="img/clear-en.webp" alt="Clear screen" width="640" height="1282" loading="lazy">
-          <img data-l="ja" src="img/clear-ja.webp" alt="クリアの画面" width="640" height="1282" loading="lazy">
+          <img data-l="en" src="/img/clear-en.webp" alt="Clear screen" width="640" height="1282" loading="lazy">
+          <img data-l="ja" src="/img/clear-ja.webp" alt="クリアの画面" width="640" height="1282" loading="lazy">
         </div>
         <span class="step-no">03</span>
         <h3><span data-l="en">See who did it</span><span data-l="ja">誰がやったか丸見え</span></h3>
@@ -164,8 +182,8 @@
           <p><span data-l="en">Every mission becomes a post. Who cleared, how fast, who skipped — plus chat and 40 reaction stamps.</span><span data-l="ja">お題ごとに、誰が何秒でクリアしたか、誰がサボったかが並びます。トークと40種類のスタンプで盛り上がれます。</span></p>
         </div>
         <div class="card-shot">
-          <img data-l="en" src="img/group-en.webp" alt="Group timeline" width="640" height="1282" loading="lazy">
-          <img data-l="ja" src="img/group-ja.webp" alt="グループのタイムライン" width="640" height="1282" loading="lazy">
+          <img data-l="en" src="/img/group-en.webp" alt="Group timeline" width="640" height="1282" loading="lazy">
+          <img data-l="ja" src="/img/group-ja.webp" alt="グループのタイムライン" width="640" height="1282" loading="lazy">
         </div>
       </article>
 
@@ -191,7 +209,7 @@
           <h3><span data-l="en">Share your record</span><span data-l="ja">記録をシェア</span></h3>
           <p><span data-l="en">Turn every clear into a story-ready card with your time, streak and rank.</span><span data-l="ja">タイム・連続日数・順位を重ねた画像を作って、ストーリーズにそのまま投稿。</span></p>
         </div>
-        <img class="share-img" src="img/share.webp" alt="Share card" width="640" height="1138" loading="lazy">
+        <img class="share-img" src="/img/share.webp" alt="Share card" width="640" height="1138" loading="lazy">
       </article>
 
       <article class="card">
@@ -257,7 +275,7 @@
       </details>
       <details>
         <summary><span data-l="en">How do I delete my data?</span><span data-l="ja">データを消すには？</span></summary>
-        <p><span data-l="en">In the app: Me → Delete account. Or see <a href="privacy.html#delete-en">this page</a>.</span><span data-l="ja">アプリの「じぶん」→「アカウントを削除する」から消せます。くわしくは<a href="privacy.html#delete">こちら</a>。</span></p>
+        <p><span data-l="en">In the app: Me → Delete account. Or see <a href="/privacy.html#delete-en">this page</a>.</span><span data-l="ja">アプリの「じぶん」→「アカウントを削除する」から消せます。くわしくは<a href="/privacy.html#delete">こちら</a>。</span></p>
       </details>
     </div>
   </section>
@@ -267,9 +285,9 @@
 <footer class="footer">
   <a class="wordmark" href="#top"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
   <nav>
-    <a href="privacy.html"><span data-l="en">Privacy</span><span data-l="ja">プライバシーポリシー</span></a>
-    <a href="terms.html"><span data-l="en">Terms</span><span data-l="ja">利用規約</span></a>
-    <a href="privacy.html#delete"><span data-l="en">Delete account</span><span data-l="ja">アカウントの削除</span></a>
+    <a href="/privacy.html"><span data-l="en">Privacy</span><span data-l="ja">プライバシーポリシー</span></a>
+    <a href="/terms.html"><span data-l="en">Terms</span><span data-l="ja">利用規約</span></a>
+    <a href="/privacy.html#delete"><span data-l="en">Delete account</span><span data-l="ja">アカウントの削除</span></a>
     <a href="mailto:dosquats.support@gmail.com"><span data-l="en">Contact</span><span data-l="ja">お問い合わせ</span></a>
   </nav>
   <div class="social social-sm">
@@ -284,8 +302,8 @@
   document.querySelectorAll('[data-set-lang]').forEach(function (b) {
     b.addEventListener('click', function () {
       var l = b.getAttribute('data-set-lang');
-      document.documentElement.lang = l;
       try { localStorage.setItem('lang', l); } catch (e) {}
+      if (l !== PAGE_LANG) location.href = (l === 'ja' ? '/ja/' : '/') + location.hash;
     });
   });
   // トップのタイマー：4:59 から1秒ずつ減る（0:00 になったらまた 4:59 から）
