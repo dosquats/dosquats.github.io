@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Do Squats — グループへの招待 / Group invite</title>
+<meta property="og:title" content="Do Squats — You're invited!">
+<meta property="og:description" content="Join my group and squat with me. / グループに入って、一緒にスクワットしよう！">
+<meta property="og:image" content="https://dosquatsapp.com/img/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root { color-scheme: dark; --bg:#0b0b0c; --card:#17171a; --line:#2a2a2f; --text:#fafafa; --sub:#a7a7b0; --o:#ff7a1a; --o2:#ffb067; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif; line-height: 1.6; }
+  main { max-width: 480px; margin: 0 auto; padding: 32px 20px 48px; }
+  .logo { font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; font-size: 22px; letter-spacing: .02em; color: var(--o); text-decoration: none; }
+  h1 { font-size: 26px; line-height: 1.3; margin: 18px 0 6px; }
+  .sub { color: var(--sub); margin: 0; }
+  .code { margin: 22px 0 8px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; text-align: center; }
+  .code small { color: var(--sub); display: block; font-size: 13px; }
+  .code b { display: block; font-size: 32px; letter-spacing: .12em; margin: 4px 0 10px; font-variant-numeric: tabular-nums; }
+  .btn { display: block; width: 100%; text-align: center; font-weight: 900; font-size: 18px; text-decoration: none; padding: 15px; border-radius: 14px; border: 0; cursor: pointer; font-family: inherit; }
+  .primary { background: var(--o); color: #111; margin-top: 14px; }
+  .ghost { background: #26262b; color: var(--text); font-size: 15px; padding: 10px; }
+  .box { margin-top: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .box h2 { font-size: 17px; margin: 0 0 10px; }
+  .box ol { margin: 0; padding-left: 20px; }
+  .box li { margin-bottom: 8px; }
+  .box a { color: var(--o2); }
+  .hint { color: var(--sub); font-size: 13px; margin-top: 12px; }
+  .err { color: #f87171; }
+  [data-l] { display: none; }
+  html[lang="ja"] [data-l="ja"], html[lang="en"] [data-l="en"] { display: revert; }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/">DO SQUATS</a>
+  <h1><span data-l="ja">グループに招待されました 💪</span><span data-l="en">You're invited to a group 💪</span></h1>
+  <p class="sub"><span data-l="ja">通知が来たら、友だちと同時にスクワット。</span><span data-l="en">When your phone buzzes, squat with your friends.</span></p>
+
+  <div class="code" id="codeBox">
+    <small><span data-l="ja">招待コード</span><span data-l="en">Invite code</span></small>
+    <b id="code">—</b>
+    <button class="btn ghost" id="copy" type="button"><span data-l="ja">コードをコピー</span><span data-l="en">Copy code</span></button>
+  </div>
+  <p class="err" id="bad" hidden><span data-l="ja">招待コードが見つかりません。招待してくれた人に、もう一度送ってもらってください。</span><span data-l="en">No invite code found. Ask your friend to send the invite again.</span></p>
+
+  <a class="btn primary" id="open" href="#"><span data-l="ja">アプリで開いて参加する</span><span data-l="en">Open the app and join</span></a>
+  <p class="hint">
+    <span data-l="ja">開かないときは、アプリの「招待コードで入る」に上のコードを入れてください。LINE の中で開いている場合は、右上の「︙」→「ブラウザで開く」でも開けます。</span>
+    <span data-l="en">If it doesn't open, enter the code above in the app under “Join with invite code”. In LINE or Instagram, try “Open in browser” first.</span>
+  </p>
+
+  <div class="box">
+    <h2><span data-l="ja">まだアプリを入れていない人</span><span data-l="en">Don't have the app yet?</span></h2>
+    <div id="stores" hidden></div>
+    <div id="beta">
+      <ol>
+        <li><span data-l="ja"><b>Android：</b><a href="https://groups.google.com/g/dosquats-testers" target="_blank" rel="noopener">テスターのグループ</a>に参加すると、Google Play のテスト版を入れられます（Google Play で使っている Google アカウントで）。</span><span data-l="en"><b>Android:</b> join our <a href="https://groups.google.com/g/dosquats-testers" target="_blank" rel="noopener">tester group</a> with your Google Play account to get the beta.</span></li>
+        <li><span data-l="ja"><b>iPhone：</b>TestFlight のテスト版を準備中です。リンクは <a href="https://www.instagram.com/dosquats_official/" target="_blank" rel="noopener">Instagram</a> と <a href="https://x.com/dosquats_1207" target="_blank" rel="noopener">X</a> でお知らせします。</span><span data-l="en"><b>iPhone:</b> a TestFlight beta is coming soon. We'll post the link on <a href="https://www.instagram.com/dosquats_official/" target="_blank" rel="noopener">Instagram</a> and <a href="https://x.com/dosquats_1207" target="_blank" rel="noopener">X</a>.</span></li>
+        <li><span data-l="ja">入れたら、このページに戻って「アプリで開いて参加する」を押すか、コードを入力してください。</span><span data-l="en">Once it's installed, come back here and tap “Open the app and join”, or enter the code.</span></li>
+      </ol>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  // ストアで公開したら、ここに URL を入れる（入れると「まだアプリを入れていない人」がストアのボタンに変わる）
+  var PLAY_URL = '';
+  var APPSTORE_URL = '';
+
+  var lang = (navigator.language || 'ja').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en';
+  document.documentElement.lang = lang;
+
+  var raw = new URLSearchParams(location.search).get('c') || '';
+  var code = raw.trim().toUpperCase();
+  var ok = /^[A-Z0-9-]{4,20}$/.test(code);
+  var openBtn = document.getElementById('open');
+  if (!ok) {
+    document.getElementById('codeBox').hidden = true;
+    document.getElementById('bad').hidden = false;
+    openBtn.hidden = true;
+  } else {
+    document.getElementById('code').textContent = code;
+    var ua = navigator.userAgent;
+    var android = /Android/i.test(ua);
+    // Android は intent:// にすると、アプリがないときにこのページへ戻ってこられる
+    openBtn.href = android
+      ? 'intent://join/' + encodeURIComponent(code) + '#Intent;scheme=dosquat;package=app.dosquats;S.browser_fallback_url=' + encodeURIComponent(location.href.split('#')[0] + '#install') + ';end'
+      : 'dosquat://join/' + encodeURIComponent(code);
+  }
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var b = this;
+    var done = function () { b.textContent = lang === 'ja' ? 'コピーしました' : 'Copied'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {});
+    else done();
+  });
+
+  if (PLAY_URL || APPSTORE_URL) {
+    var s = document.getElementById('stores');
+    if (PLAY_URL) s.innerHTML += '<a class="btn primary" href="' + PLAY_URL + '">Google Play</a>';
+    if (APPSTORE_URL) s.innerHTML += '<a class="btn primary" href="' + APPSTORE_URL + '">App Store</a>';
+    s.hidden = false;
+    document.getElementById('beta').hidden = true;
+  }
+})();
+</script>
+</body>
+</html>
