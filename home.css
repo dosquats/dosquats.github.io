@@ -149,7 +149,7 @@ h3 { margin: 0 0 8px; font-size: 21px; line-height: 1.3; font-weight: 800; }
 .card-shot { height: 340px; overflow: hidden; }
 .card-shot img { width: 88%; margin: 0 auto; border-radius: 20px 20px 0 0; border: 6px solid #26262b; border-bottom: 0; }
 .card-items { grid-column: span 2; }
-.items { list-style: none; margin: 18px 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.items { list-style: none; margin: 18px 0 16px; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .items li { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
 .items li span { font-size: 30px; }
 .items b { font-size: 15px; }
@@ -250,6 +250,7 @@ html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3, html[lang="ja"] .why
 .beta-steps strong { color: var(--o2); }
 
 /* SNS のリンク */
+.iphone-note { margin: 22px 0 0; color: #e4e4ea; font-size: 15px; }
 .follow-label { margin: 34px 0 12px; color: var(--sub); font-size: 14px; font-weight: 700; letter-spacing: .04em; }
 .social { display: flex; flex-wrap: wrap; gap: 10px; }
 .social a {
