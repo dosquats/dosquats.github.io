@@ -251,6 +251,7 @@ html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3, html[lang="ja"] .why
 
 /* SNS のリンク */
 .iphone-note { margin: 22px 0 0; color: #e4e4ea; font-size: 15px; }
+.iphone-note a, .faq a { color: var(--o2, #ffb067); font-weight: 700; }
 .follow-label { margin: 34px 0 12px; color: var(--sub); font-size: 14px; font-weight: 700; letter-spacing: .04em; }
 .social { display: flex; flex-wrap: wrap; gap: 10px; }
 .social a {
