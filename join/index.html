@@ -72,6 +72,15 @@
   var PLAY_URL = '';
   var APPSTORE_URL = '';
 
+  // LINE の中のブラウザはアプリを開くリンクを止めるので、ふつうのブラウザ（Chrome・Safari）で開き直す
+  // （openExternalBrowser=1 は LINE が用意している仕組み）
+  var params = new URLSearchParams(location.search);
+  if (/ Line\//i.test(navigator.userAgent) && !params.has('openExternalBrowser')) {
+    params.set('openExternalBrowser', '1');
+    location.replace(location.pathname + '?' + params.toString() + location.hash);
+    return;
+  }
+
   var lang = (navigator.language || 'ja').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en';
   document.documentElement.lang = lang;
 
