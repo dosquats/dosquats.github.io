@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プログラミング未経験の私が、AI と9日でスクワットアプリを作ってストアの審査に出すまで｜Do Squats コラム</title>
+<meta name="description" content="プログラミング未経験から、AI に日本語で頼みながら9日でスクワットアプリ「Do Squats」を作り、Google Play のテストと App Store の審査まで進めた記録。つまずいたところと、AI で作ってみてわかったこと。">
+<meta property="og:title" content="プログラミング未経験の私が、AI と9日でスクワットアプリを作ってストアの審査に出すまで">
+<meta property="og:description" content="作り方・9日間の流れ・つまずいたところ。Do Squats の開発記 その1。">
+<meta property="og:image" content="https://dosquatsapp.com/img/og.png">
+<meta property="og:url" content="https://dosquatsapp.com/column/made-with-ai/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dosquatsapp.com/column/made-with-ai/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/column.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "プログラミング未経験の私が、AI と9日でスクワットアプリを作ってストアの審査に出すまで",
+  "datePublished": "2026-12-16",
+  "inLanguage": "ja",
+  "author": { "@type": "Organization", "name": "Do Squats" },
+  "publisher": { "@type": "Organization", "name": "Do Squats" },
+  "mainEntityOfPage": "https://dosquatsapp.com/column/made-with-ai/"
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="wordmark" href="/ja/"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
+  <nav><a href="/column/">コラム</a><a href="/ja/#beta">テストに参加</a></nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/ja/">ホーム</a> › <a href="/column/">コラム</a></p>
+  <h1>プログラミング未経験の私が、AI と9日でスクワットアプリを作ってストアの審査に出すまで</h1>
+  <p class="meta"><span class="tag">開発記</span>2026年12月16日 · Do Squats 開発者</p>
+
+  <p class="lead">1日1回、いつ来るかわからない通知が鳴ったら、5分以内にスクワット10回。友だちと速さを競う筋トレアプリ「Do Squats」を、<strong>AI に日本語で頼みながら9日で作り</strong>、Google Play のテストと App Store の審査まで進めました。その記録です。</p>
+
+  <h2>作ろうと思ったきっかけ</h2>
+  <p>きっかけは、27歳になったことでした。来年ハワイ旅行に行く予定があって、それまでに少しでもお腹を引き締めたい。そこで「27歳の目標」として、<strong>毎日腹筋27回</strong>をやると決めました。腹筋だけでは効果が薄そうなので、<strong>スクワットも毎日27回</strong>。</p>
+  <p>ところが、これがなかなか続きません。ある日の帰り道、「最近運動してないな、やらなきゃな」と思いながら歩いていて、ふと思いつきました。<strong>BeReal みたいに、いきなりスマホに通知が来て「今やって」と言われたら、さすがにやるんじゃないか。</strong>自分から始めるのが難しいなら、やらされる仕組みを作ればいい。それが Do Squats を作り始めたきっかけです。</p>
+  <p>この経験から、運動の習慣は「やる気」より「仕組み」だと思っています。いつ来るかわからない通知と、友だちの目。サボるとグループにバレる。それくらいのゆるい人の目があると、1日10回くらいなら続けられるのでは、というのが Do Squats の考え方です。</p>
+
+  <h2>作り方：AI に日本語で頼むだけ</h2>
+  <p>先に書いておくと、<strong>私はプログラミングの経験がまったくありません</strong>。</p>
+  <p>使ったのは、パソコンの中でプログラムを書いてくれる AI（Anthropic の <strong>Claude Code</strong>）です。やり方はとても単純で、</p>
+  <ol>
+    <li>「こういう画面がほしい」「ここが使いにくい」と<strong>日本語で頼む</strong></li>
+    <li>AI がプログラムを書く</li>
+    <li>自分のスマホで動かして試す</li>
+    <li>「ポケットに入れたら数えなかった」のように、気づいたことをまた伝える</li>
+  </ol>
+  <p>この繰り返しです。アプリの中身は Expo（iPhone と Android を1つのプログラムで作れる仕組み）、データの保存は Supabase というサービスを使っています。どれを使うかも、AI と相談して決めました。</p>
+
+  <h2>9日間の流れ</h2>
+  <table>
+    <tr><th>12月7日</th><td>作り始める。その日のうちに、自分の Android で最初の画面が動いた</td></tr>
+    <tr><th>12月8日</th><td>アプリを閉じていても通知が届くようになる</td></tr>
+    <tr><th>12月10〜12日</th><td>グループ・アイテム・Google での引き継ぎなどを追加。ホームページ（このサイト）を作る</td></tr>
+    <tr><th>12月13日</th><td>iPhone 版を作って、TestFlight で友だちに配る</td></tr>
+    <tr><th>12月14日</th><td>Google Play のクローズドテストが承認される</td></tr>
+    <tr><th>12月15日</th><td>App Store の審査に提出</td></tr>
+  </table>
+
+  <h2>つまずいたところ</h2>
+  <p>プログラムを書くこと自体は AI がやってくれます。時間がかかったのは、<strong>実際に人が使ってみて初めてわかること</strong>と、<strong>ストアの決まりごと</strong>でした。</p>
+
+  <h3>1. ポケットに入れたままだと、スクワットを数えなかった</h3>
+  <p>スマホの動きのセンサーで回数を数えています。かかと上げはポケットに入れたままでも数えられたのに、スクワットはうまくいきませんでした。そこで「<strong>スマホを胸の前で持ってしゃがむ</strong>」というやり方に決めて、アプリの説明もそう直しました。</p>
+
+  <h3>2. Android で通知が遅れる</h3>
+  <p>「5分以内」のアプリなのに、通知が遅れて届くことがありました。原因は Android の<strong>電池の節約の機能</strong>。アプリの中に「通知が届かないとき」の案内と、テスト通知のボタンを作りました。</p>
+
+  <h3>3. Google Play の「12人×14日」</h3>
+  <p>個人の開発者が Google Play でアプリを公開するには、<strong>12人以上のテスターに14日間続けて試してもらう</strong>必要があります。今まさにここの途中です。友だちにお願いしたり、インスタで募集したりしています。</p>
+
+  <h3>4. App Store の説明文に絵文字が使えない</h3>
+  <p>説明文を貼って保存しようとしたらエラー。原因は ⚡ や 💪 などの絵文字でした。「■」に置き換えて解決しました。</p>
+
+  <h3>5. LINE やインスタの中で開くと、リンクがうまく動かない</h3>
+  <p>友だちに招待リンクを LINE で送ったら「参加するを押しても反応がない」。LINE やインスタのアプリの中のブラウザは、アプリを開くリンクを止めたり、Google にログインしていなかったりします。ホームページ側で、<strong>ふつうのブラウザ（Chrome など）で開き直す</strong>ように直しました。</p>
+
+  <h2>増やすより、減らした</h2>
+  <p>AI に頼むと、機能はいくらでも足せます。だからこそ、テスト中に<strong>あまり使われない機能は思い切ってなくしました</strong>。結果へのコメント（グループのトークで十分だった）と、ルールがわかりにくかったアイテムを1つ。代わりに、友だちがまだいない人のための「1人でも進む記録」や、記録をインスタに載せられる画像を足しました。</p>
+
+  <h2>AI で作ってみて思ったこと</h2>
+  <p>一言でいうと、<strong>想像以上に、思っていたことがそのまま形になって驚きました</strong>。</p>
+  <p>アプリを作るうえで一番大事なプログラミングは、すべて AI が書いてくれました。私がやったのは、どんなアプリにしたいかを考えることと、実際に試して「ここが足りない」「ここを直したい」と伝えることだけ。それだけで、想像どおり、ときには想像以上のアプリができあがりました。</p>
+  <p>ストアの登録など手作業のところもありましたが、わからない画面はスクショを AI に送れば「ここはこう埋めればいい」と教えてくれるので、止まってしまうことはほとんどありませんでした。</p>
+  <p>プログラミングを知らなくても、<strong>「何を作りたいか」さえあればアプリは作れる</strong>。それが、9日間やってみての一番の実感です。</p>
+
+  <div class="box">
+    <p><strong>次回</strong>：Google Play の「12人×14日」のテストを、実際どう集めて、どう乗り切ったか。</p>
+  </div>
+
+  <a class="cta" href="/ja/#beta">Do Squats のテストに参加する（無料）</a>
+  <p class="note" style="text-align:center">Android は Google Play、iPhone は TestFlight で入れられます。</p>
+</main>
+
+<footer>
+  <a href="/column/">コラム一覧</a><a href="/ja/">Do Squats トップ</a><a href="/privacy.html">プライバシーポリシー</a><a href="mailto:dosquats.support@gmail.com">お問い合わせ</a>
+  <p>© 2026 Do Squats</p>
+</footer>
+</body>
+</html>
