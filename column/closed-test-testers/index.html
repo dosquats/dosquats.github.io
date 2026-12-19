@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>テスターが2人しか集まらなかった私が、Google Playの「12人×14日」をクリアするまで｜Do Squats コラム</title>
+<meta name="description" content="個人の開発者が Google Play でアプリを公開するのに必要な「12人のテスターが14日間」のクローズドテスト。1週間でテスター2人だった Do Squats が、テストし合うコミュニティと家族の協力で12人そろえるまでの記録と、つまずいたところ。">
+<meta property="og:title" content="テスターが2人しか集まらなかった私が、Google Playの「12人×14日」をクリアするまで">
+<meta property="og:description" content="テストし合うコミュニティ、パックから外された理由、家族に使ってもらってわかったこと。Do Squats の開発記 その3。">
+<meta property="og:image" content="https://dosquatsapp.com/img/column-closed-test-testers.png">
+<meta property="og:url" content="https://dosquatsapp.com/column/closed-test-testers/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dosquatsapp.com/column/closed-test-testers/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/column.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "テスターが2人しか集まらなかった私が、Google Playの「12人×14日」をクリアするまで",
+  "datePublished": "2026-12-19",
+  "inLanguage": "ja",
+  "author": { "@type": "Organization", "name": "Do Squats" },
+  "publisher": { "@type": "Organization", "name": "Do Squats" },
+  "mainEntityOfPage": "https://dosquatsapp.com/column/closed-test-testers/"
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="wordmark" href="/ja/"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
+  <nav><a href="/column/">コラム</a><a href="/ja/#beta">テストに参加</a></nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/ja/">ホーム</a> › <a href="/column/">コラム</a></p>
+  <h1>テスターが2人しか集まらなかった私が、Google Playの「12人×14日」をクリアするまで</h1>
+  <p class="meta"><span class="tag">開発記</span>2026年12月19日 · Do Squats 開発者</p>
+
+  <img src="/img/column-closed-test-testers.png" alt="" width="1280" height="670" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <p class="lead">プログラミング未経験から、AI と一緒にスクワットアプリ「Do Squats」を作っています（<a href="/column/made-with-ai/">その1</a>・<a href="/column/how-to-ask-ai/">その2</a>）。今回は、アプリを作るより大変だったかもしれない<strong>「テスター集め」</strong>の話です。</p>
+
+  <h2>Google Play の「12人×14日」とは</h2>
+  <p>個人の開発者が Google Play でアプリを公開するには、先に「クローズドテスト」をする必要があります。条件は、<strong>12人以上のテスターに、14日間続けて参加してもらう</strong>こと。</p>
+  <p>アプリができても、この12人が集まらないと公開できません。しかも、途中で12人を下回ると、14日の数え直しになることがあります。</p>
+
+  <h2>1週間たっても、テスターは2人</h2>
+  <p>最初は、友だちに声をかけたり、インスタのプロフィールにテスター募集のリンクを貼ったりしていました。でも、1週間たってもテスターは2人。</p>
+  <p>しかも、つまずきがいくつもありました。</p>
+  <ul>
+    <li>LINE で招待リンクを送ったら、押しても反応しない</li>
+    <li>インスタの中で開くと、Google グループのページがうまく開けない</li>
+    <li>テストに参加するには「Google グループに入る → テスターになる → インストール」と手順が多い</li>
+  </ul>
+  <p>アプリの外のところで、思った以上に人が離れていくことがわかりました。リンクの問題は、LINE やインスタの中で開いたときに<strong>ふつうのブラウザで開き直す</strong>ように、ホームページを直しました。</p>
+
+  <h2>開発者同士で「テストし合う」コミュニティ</h2>
+  <p>調べてみると、同じように12人集めに困っている開発者が、お互いのアプリをテストし合うコミュニティがありました。Reddit や Discord、専用のアプリなどがあります。</p>
+  <p>私が使ったのは「Testers Community」というアプリです。仕組みはこんな感じでした。</p>
+  <ol>
+    <li>ほかの人のアプリを試すと、コインがたまる</li>
+    <li>コインで自分のアプリを登録する</li>
+    <li>さらにコインをためると、14人くらいの「パック」に入れる</li>
+    <li>パックの全員が、お互いのアプリを入れて、14日間続ける</li>
+  </ol>
+  <div class="box">
+    <p><strong>入れたアプリは、すぐ消さない</strong></p>
+    <p>コインを集めるために入れたほかの人のアプリも、相手は同じ「12人×14日」を目指しています。14日間は入れたままにして、ときどき開くのがマナーです。</p>
+  </div>
+
+  <h2>パックから外された理由</h2>
+  <p>ところが、一度パックから外されてしまいました。</p>
+  <p>原因は Google Play の設定です。コミュニティの人たちが入る Google グループを、自分のテストに追加していなかったので、みんな<strong>「アイテムが見つかりません」</strong>となってダウンロードできなかったのです。</p>
+  <p>設定ガイドを見ながら、次のことをやり直して、もう一度パックに入りました。</p>
+  <ul>
+    <li>コミュニティの Google グループを、クローズドテストのテスターに追加</li>
+    <li>テストを全部の国に開く（テストだけ。本番の国は別に決められる）</li>
+    <li>Google の審査に出す（数時間で通りました）</li>
+  </ul>
+  <p>ほかにも、スマホの Chrome で Google アカウントを切り替えられず、グループに入れないことがありました。結局、<strong>パソコンから入ったらすんなり</strong>いきました。グループへの参加はパソコンで、インストールだけスマホの Play ストアで、という分け方が楽です。</p>
+
+  <h2>12人そろった</h2>
+  <p>そして12月18日、ついに12人がテストに参加してくれました。ここから14日間続けば、本番公開の申請ができます。</p>
+  <p>テスター集めでわかったのは、次の2つです。</p>
+  <ul>
+    <li><strong>人数</strong>は、テストし合うコミュニティでそろえられる</li>
+    <li>でも<strong>「ちゃんと使ってくれる人」</strong>は、家族や友だち</li>
+  </ul>
+  <p>本番の申請では、テスターがちゃんと使ったか、どんな意見をもらって何を直したかも聞かれます。なので、家族にも入ってもらいました。</p>
+
+  <h2>家族に使ってもらってわかったこと</h2>
+  <p>親に使ってもらったら、送られてきたスクショの文字がとても大きい。スマホの設定で、文字を大きくしていたんです。そのせいで、下のタブの文字が切れていました。自分のスマホだけでは、絶対に気づけなかったことです。</p>
+  <p>文字を大きくする設定はそのまま活かして、切れてしまう場所だけ直しました。ほかにも、テスト中の声から次のような改善をしました。</p>
+  <table>
+    <tr><th>テスト中の声</th><td>直したこと</td></tr>
+    <tr><th>仕事中や授業中に通知が来て困る</th><td>曜日ごとに、通知を受け取る時間を決められるように</td></tr>
+    <tr><th>欲しいアイテムが手に入らない</th><td>好きなアイテム3個を、ほしい1個と交換できるように</td></tr>
+    <tr><th>説明の文字が1〜2文字だけ次の行に落ちる</th><td>言葉の切れ目で改行するように</td></tr>
+  </table>
+
+  <div class="box">
+    <p><strong>次回</strong>：14日間を乗り切って、本番公開の申請が通るかどうか。</p>
+  </div>
+
+  <a class="cta" href="/ja/#beta">Do Squats のテストに参加する（無料）</a>
+  <p class="note" style="text-align:center">Android は Google Play、iPhone は TestFlight で入れられます。</p>
+</main>
+
+<footer>
+  <a href="/column/">コラム一覧</a><a href="/ja/">Do Squats トップ</a><a href="/privacy.html">プライバシーポリシー</a><a href="mailto:dosquats.support@gmail.com">お問い合わせ</a>
+  <p>© 2026 Do Squats</p>
+</footer>
+</body>
+</html>
