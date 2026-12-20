@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wikipediaを作ろうとしてやめた話。アプリを検索で見つけてもらうためにやったこと｜Do Squats コラム</title>
+<meta name="description" content="個人で作ったアプリを、Google やストアの検索で見つけてもらうためにやったこと。Wikipedia をやめた理由、Search Console で見えた検索の言葉、ホームページの見えない情報、Google Play のアプリ名の変更。">
+<meta property="og:title" content="Wikipediaを作ろうとしてやめた話。アプリを検索で見つけてもらうためにやったこと">
+<meta property="og:description" content="Search Console で見えた「squat challenge app」。ホームページとストアを、探される言葉に合わせて整えた記録。Do Squats の開発記 その4。">
+<meta property="og:image" content="https://dosquatsapp.com/img/column-findable-by-search.png">
+<meta property="og:url" content="https://dosquatsapp.com/column/findable-by-search/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dosquatsapp.com/column/findable-by-search/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/column.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Wikipediaを作ろうとしてやめた話。アプリを検索で見つけてもらうためにやったこと",
+  "datePublished": "2026-12-20",
+  "inLanguage": "ja",
+  "author": { "@type": "Organization", "name": "Do Squats" },
+  "publisher": { "@type": "Organization", "name": "Do Squats" },
+  "mainEntityOfPage": "https://dosquatsapp.com/column/findable-by-search/"
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="wordmark" href="/ja/"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
+  <nav><a href="/column/">コラム</a><a href="/ja/#beta">テストに参加</a></nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/ja/">ホーム</a> › <a href="/column/">コラム</a></p>
+  <h1>Wikipediaを作ろうとしてやめた話。アプリを検索で見つけてもらうためにやったこと</h1>
+  <p class="meta"><span class="tag">開発記</span>2026年12月20日 · Do Squats 開発者</p>
+
+  <img src="/img/column-findable-by-search.png" alt="" width="1280" height="670" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <p class="lead">プログラミング未経験から、AI と一緒にスクワットアプリ「Do Squats」を作っています。今回は、アプリを<strong>「検索で見つけてもらう」</strong>ためにやったことの話です。作るのとはまた違う、地味だけど大事な作業でした。</p>
+
+  <h2>Wikipedia を作ろうとして、やめた</h2>
+  <p>最初に思いついたのは「Do Squats の Wikipedia を作っておけば、検索に出るんじゃないか？」でした。AI に相談したら、すぐに止められました。</p>
+  <ul>
+    <li>Wikipedia に記事を作れるのは、新聞やニュースサイトなど、<strong>自分と関係のないところでしっかり取り上げられたもの</strong>だけ</li>
+    <li>自分の製品の記事を自分で書くのは、避けるべきとされている</li>
+    <li>作ってもすぐ消され、「宣伝で削除された」記録が残ってしまう</li>
+  </ul>
+  <p>やる前に聞いてよかったです。Wikipedia は、いつか誰かに取り上げてもらえたときの話。今はまず、自分でできることからやることにしました。</p>
+
+  <h2>実際に検索されていた言葉</h2>
+  <p>Google の <strong>Search Console</strong>（無料）を使うと、自分のホームページがどんな言葉で検索されたかがわかります。見てみたら、英語で<strong>「squat challenge app」</strong>（スクワットチャレンジのアプリ）のような検索がありました。</p>
+  <p>日本でも「30日スクワットチャレンジ」はよく検索される言葉です。そこで、<strong>「スクワットチャレンジ」</strong>を軸にすることにしました。</p>
+
+  <h2>やったこと1：ホームページの「見えない情報」</h2>
+  <p>ホームページには、見る人には見えない、Google 向けのメモ（構造化データ）を書いておけます。</p>
+  <ul>
+    <li>アプリの名前、対応するスマホ、無料であること</li>
+    <li>機能の一覧</li>
+    <li>運営者の情報やロゴ、関連するページ（インスタ・X・note）</li>
+  </ul>
+  <p>見た目は1文字も変わりませんが、Google が「これはこういうアプリのページだ」と理解しやすくなります。あわせて、検索結果に出るタイトルにも「スクワットチャレンジ」「宅トレ」「筋トレ習慣」を入れました。</p>
+
+  <h2>やったこと2：Google Play のアプリ名を変えた</h2>
+  <p>アプリを探す人の多くは、Google ではなく<strong>ストアの中で検索</strong>します。そこで、Google Play のアプリ名を変えました。</p>
+  <table>
+    <tr><th>前</th><td>Do Squats</td></tr>
+    <tr><th>後</th><td>Do Squats：スクワットチャレンジ・筋トレ習慣</td></tr>
+  </table>
+  <p>説明文も、今のアプリに合わせて書き直しました。古い説明が残っていて、今はない機能が書いてあったのは反省点です。</p>
+  <div class="box">
+    <p><strong>同じ言葉を並べすぎない</strong></p>
+    <p>検索の言葉を説明文に何度も並べるのは、Google Play のルール違反になります。自然な文の中に入れるのが大事です。App Store には見えない「キーワード」の欄があるので、次のバージョンで整える予定です。</p>
+  </div>
+
+  <h2>正直なところ</h2>
+  <p>「スクワット」や「筋トレ」だけの言葉で上位に出るのは、大きな健康サイトがたくさんあるので、とても難しいです。</p>
+  <p>なので、まずは<strong>「スクワット 毎日 続かない」のような、言葉を組み合わせた検索</strong>で見つけてもらうことを目指します。そのために、自分の体験を書いた記事を少しずつ増やしていくつもりです。結果が出たら、またここで報告します。</p>
+
+  <a class="cta" href="/ja/#beta">Do Squats のテストに参加する（無料）</a>
+  <p class="note" style="text-align:center">Android は Google Play、iPhone は TestFlight で入れられます。</p>
+</main>
+
+<footer>
+  <a href="/column/">コラム一覧</a><a href="/ja/">Do Squats トップ</a><a href="/privacy.html">プライバシーポリシー</a><a href="mailto:dosquats.support@gmail.com">お問い合わせ</a>
+  <p>© 2026 Do Squats</p>
+</footer>
+</body>
+</html>
