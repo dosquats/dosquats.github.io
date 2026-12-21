@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「寝るから全部やっておいて」とClaude Codeに丸投げしたら、朝にはアプリの修正が配信まで終わっていた｜Do Squats コラム</title>
+<meta name="description" content="非エンジニアが寝る前に Claude Code へ「全部やっておいて」と頼んだら、朝にはテスト・本番への反映・配信まで終わっていた。実際に送った頼み方、AI が夜中にしていたこと、任せたこと・任せなかったこと、任せるときのルール。">
+<meta property="og:title" content="「寝るから全部やっておいて」とClaude Codeに丸投げしたら、朝にはアプリの修正が配信まで終わっていた">
+<meta property="og:description" content="寝る前に送った頼み方、AI が夜中に見つけた落とし穴、任せなかったこと。非エンジニアの実録。Do Squats の開発記。">
+<meta property="og:image" content="https://dosquatsapp.com/img/column-overnight-with-claude-code.png">
+<meta property="og:url" content="https://dosquatsapp.com/column/overnight-with-claude-code/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dosquatsapp.com/column/overnight-with-claude-code/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/column.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "「寝るから全部やっておいて」とClaude Codeに丸投げしたら、朝にはアプリの修正が配信まで終わっていた",
+  "datePublished": "2026-12-21",
+  "inLanguage": "ja",
+  "author": { "@type": "Organization", "name": "Do Squats" },
+  "publisher": { "@type": "Organization", "name": "Do Squats" },
+  "mainEntityOfPage": "https://dosquatsapp.com/column/overnight-with-claude-code/"
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="wordmark" href="/ja/"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
+  <nav><a href="/column/">コラム</a><a href="/ja/#beta">テストに参加</a></nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/ja/">ホーム</a> › <a href="/column/">コラム</a></p>
+  <h1>「寝るから全部やっておいて」とClaude Codeに丸投げしたら、朝にはアプリの修正が配信まで終わっていた</h1>
+  <p class="meta"><span class="tag">開発記</span>2026年12月21日 · Do Squats 開発者</p>
+
+  <img src="/img/column-overnight-with-claude-code.png" alt="" width="1280" height="670" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <p class="lead">夜0時すぎ、AI にこう送って寝ました。<strong>「とりあえず寝ますので、やれるところ全部やっておいて！」</strong>朝起きたら、アプリの修正が終わっていました。テストも、本番のデータベースへの反映も、テスターのスマホへの配信まで全部。</p>
+
+  <p>最初に正直に書きます。私は27歳の会社員で、エンジニアではありません。コードは1行も書けません。それでも今、AI（Claude Code）と一緒に、スクワットアプリ「Do Squats」を作っています。</p>
+  <p>この記事では、寝る前に実際に何を送ったのか、寝ている間に AI が何をしていたのか、任せたこと・任せなかったことを書きます。最後に、私が AI に覚えてもらっている<strong>「任せるときのルール」</strong>も置いておきます。</p>
+
+  <h2>寝る前に送った、2つのお願い</h2>
+  <p>テスターをしてくれている友だちや家族から、こんな声がありました。</p>
+  <ul>
+    <li>「シールドを使った人が、グループの記録から消えちゃう。サボったのかと思った」</li>
+    <li>「スタンプを誰が押したのか、わからない」</li>
+  </ul>
+  <p class="note">※シールド：どうしてもスクワットできない日に使うと、連続記録が途切れないアイテムです。</p>
+  <p>そこで、AI にこう送りました。</p>
+  <div class="box">
+    <p>「グループでシールド使ったときは表示がなくなるのではなく、◯◯はシールドを使いましたの表示に変えたい」</p>
+    <p>「リアクションのスタンプ押したのが誰か分かるように、長押しすると押した人がポップアップする Slack みたいな感じにしたい」</p>
+  </div>
+  <p>あわせて、Slack の画面のスクショを1枚送りました。「こんな感じ」と見せるだけで、言葉で説明するよりずっと早く伝わります。</p>
+
+  <h2>AI は、すぐには作らなかった</h2>
+  <p>AI は、いきなり作り始めませんでした。まず今のアプリの中身を読んで、「こう直します」という案を出してきました。私が前から「大きく変えるときは、作る前に案を聞いて」とお願いしているからです。</p>
+  <p>案の中に、私が考えていなかった指摘がありました。</p>
+  <div class="box">
+    <p>「シールドを使った人を『クリア ◯/◯人』の分母に入れたままだと、1人がシールドを使うだけで『全員クリア』が出なくなります。分母から外すのがおすすめです」</p>
+  </div>
+  <p>たしかに。それも含めて「進めていいよ」と返して、最後に「やれるところ全部やっておいて！」と送って寝ました。</p>
+
+  <h2>朝起きたら、届いていた報告</h2>
+  <ol>
+    <li>今のアプリの作りを読んで、直す場所を特定</li>
+    <li>アプリを直す</li>
+    <li>テストを動かす</li>
+    <li>本番のデータベースで「試し運転」（最後に取り消して、何も残さない）</li>
+    <li>問題がないので、本番に反映</li>
+    <li>Android のテスターのアプリに、更新を配信</li>
+    <li>Google に出す申請書の下書きに「テスターの声で直したこと」として追記</li>
+  </ol>
+  <p>7番は頼んでいません。Google Play の本番公開の申請では「テストの声をもとに何を直したか」を聞かれるので、それを覚えていて書き足してくれていました。</p>
+
+  <h2>AI が夜中に見つけた「落とし穴」</h2>
+  <p>テストが1つ失敗していました。AI は、修正をいったん外して元のままテストを動かし、「元から同じように失敗する」ことを確かめていました。原因は、<strong>月曜の0時ちょうどすぎにテストを動かしたので、週の区切りがずれた</strong>こと。私が寝たのが、ちょうど日曜から月曜に変わるころだったんです。</p>
+  <p>もう1つ、AI が気をつけていたのが iPhone 版です。iPhone 版は今、Apple の審査待ち。しかもデータベースは Android と同じものを使っています。なので、<strong>審査中の古い iPhone アプリが壊れない形</strong>で直してくれていました。</p>
+
+  <h2>任せなかったこと</h2>
+  <ul>
+    <li>パスワードや秘密の鍵は、AI に渡していない（ログインは自分でやる）</li>
+    <li>iPhone への配信はしない（審査が終わってから）</li>
+    <li>本番のデータベースを変えるときは、何が変わるかを先に聞いて、私が OK を出す</li>
+  </ul>
+  <p>そして、AI はスマホの画面を実際に触ることができません。最後に自分の目で確かめるのは、私の仕事です。朝、グループを開くと「🛡️ ◯◯はシールドを使いました」と出ていて、スタンプを長押しすると Slack のようなシートに押した人の名前が並んでいました。</p>
+
+  <h2>任せる前に「決めること」だけ決めておく</h2>
+  <p>やっていたのは、作る前に案を見て決める、本番の前にテストと試し運転をする、最後は人が自分の目で確かめる、という<strong>ふつうの仕事と同じ流れ</strong>でした。</p>
+  <p>AI に任せるのがうまくいくかどうかは、AI の賢さより、「何を作るか」「どこまで任せるか」を先に決めておけるかどうか。コードが書けなくても、ここは自分でできます。</p>
+
+  <div class="box">
+    <p><strong>そのまま使える「任せるときのルール」</strong></p>
+    <ul>
+      <li>大きく変えるときは、作る前に案を出して。私が OK してから作って</li>
+      <li>本番のデータベースを変える前に、何が変わるかを教えて。OK をもらってから反映して</li>
+      <li>本番の前に、テストと試し運転をして</li>
+      <li>パスワードや秘密の鍵は、私に聞かないで。ログインは私がやる</li>
+      <li>終わったら、何をしたか・私が確かめることを、わかりやすく報告して</li>
+    </ul>
+  </div>
+
+  <p>この話は note にも書いています：<a href="https://note.com/dosquats/n/n3d2e8760ac91" target="_blank" rel="noopener">「寝るから全部やっておいて」とClaude Codeに丸投げして寝たら、朝にはアプリの修正が配信まで終わっていた【非エンジニアの実録】</a></p>
+
+  <a class="cta" href="/ja/#beta">Do Squats のテストに参加する（無料）</a>
+  <p class="note" style="text-align:center">Android は Google Play、iPhone は TestFlight で入れられます。</p>
+</main>
+
+<footer>
+  <a href="/column/">コラム一覧</a><a href="/ja/">Do Squats トップ</a><a href="/privacy.html">プライバシーポリシー</a><a href="mailto:dosquats.support@gmail.com">お問い合わせ</a>
+  <p>© 2026 Do Squats</p>
+</footer>
+</body>
+</html>
