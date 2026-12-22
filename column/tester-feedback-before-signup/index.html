@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>海外のテスターから届いた英語の3行で、アプリが「登録の手前」で人を逃していたと知った｜Do Squats コラム</title>
-<meta name="description" content="「I stopped before signup.」海外のテスターの一言で、名前を入れる画面でキーボードがボタンを隠していたと分かった。テスターから届いた4つの声と、AI と一緒に直した記録。非エンジニアの個人開発。">
-<meta property="og:title" content="海外のテスターから届いた英語の3行で、アプリが「登録の手前」で人を逃していたと知った">
+<title>アプリが登録の手前で離脱される原因はキーボードだった。テスターの英語フィードバックで直した4つの改善【個人開発×Claude Code】｜Do Squats コラム</title>
+<meta name="description" content="新規ユーザーがアプリの登録画面で離脱していた原因は、キーボードが同意と決定ボタンを隠していたことでした。海外テスターの英語フィードバックを Claude Code で読み解き、オンボーディング・通知・共有画像の4つを改善した非エンジニアの個人開発の記録。">
+<meta property="og:title" content="アプリが登録の手前で離脱される原因はキーボードだった。テスターの英語フィードバックで直した4つの改善【個人開発×Claude Code】">
 <meta property="og:description" content="作った本人は、詰まる場所に気づけない。テスターの4つの声と、直し方を自分で決めた話。Do Squats の開発記。">
 <meta property="og:image" content="https://dosquatsapp.com/img/column-tester-feedback-before-signup.png">
 <meta property="og:url" content="https://dosquatsapp.com/column/tester-feedback-before-signup/">
@@ -19,12 +19,83 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "海外のテスターから届いた英語の3行で、アプリが「登録の手前」で人を逃していたと知った",
+  "headline": "アプリが登録の手前で離脱される原因はキーボードだった。テスターの英語フィードバックで直した4つの改善",
+  "description": "アプリの登録画面での離脱の原因と、テスターの声をもとにしたオンボーディング改善の記録。",
+  "image": [
+    "https://dosquatsapp.com/img/column-tester-feedback-before-signup.png"
+  ],
   "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
   "inLanguage": "ja",
-  "author": { "@type": "Organization", "name": "Do Squats" },
-  "publisher": { "@type": "Organization", "name": "Do Squats" },
-  "mainEntityOfPage": "https://dosquatsapp.com/column/tester-feedback-before-signup/"
+  "keywords": [
+    "個人開発",
+    "オンボーディング",
+    "離脱",
+    "テスター",
+    "フィードバック",
+    "Claude Code",
+    "非エンジニア",
+    "アプリ開発"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "オンボーディング"
+    },
+    {
+      "@type": "Thing",
+      "name": "ユーザーフィードバック"
+    },
+    {
+      "@type": "Thing",
+      "name": "個人開発"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Do Squats",
+    "url": "https://dosquatsapp.com/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Do Squats",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dosquatsapp.com/apple-touch-icon.png"
+    }
+  },
+  "mainEntityOfPage": "https://dosquatsapp.com/column/tester-feedback-before-signup/",
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Do Squats コラム",
+    "url": "https://dosquatsapp.com/column/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://dosquatsapp.com/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://dosquatsapp.com/column/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "アプリが登録の手前で離脱される原因はキーボードだった。テスターの英語フィードバックで直した4つの改善",
+      "item": "https://dosquatsapp.com/column/tester-feedback-before-signup/"
+    }
+  ]
 }
 </script>
 </head>
@@ -37,16 +108,26 @@
 
 <main>
   <p class="crumb"><a href="/ja/">ホーム</a> › <a href="/column/">コラム</a></p>
-  <h1>海外のテスターから届いた英語の3行で、アプリが「登録の手前」で人を逃していたと知った</h1>
+  <h1>アプリが登録の手前で離脱される原因はキーボードだった。テスターの英語フィードバックで直した4つの改善【個人開発×Claude Code】</h1>
   <p class="meta"><span class="tag">開発記</span>2026年12月22日 · Do Squats 開発者</p>
 
   <img src="/img/column-tester-feedback-before-signup.png" alt="" width="1280" height="670" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
 
   <p class="lead">ある朝、テスターさんから英語のメッセージが届いていました。最後の一文は<strong>「I stopped before signup.（登録する前にやめました）」</strong>。アプリを入れて、説明を読んで、名前を入れる画面まで来てくれた人が、あと1タップのところで帰ってしまっていたんです。</p>
 
+  <div class="box">
+    <p><strong>この記事でわかること</strong></p>
+    <ul>
+      <li>アプリの登録画面で新規ユーザーが離脱していた、意外な原因</li>
+      <li>英語のテスターフィードバックを、AI（Claude Code）で「どの画面の話か」まで読み解く方法</li>
+      <li>オンボーディングに「試しに3回」の体験を入れた理由</li>
+      <li>個人開発でテスターの声を改善につなげる4つのコツ</li>
+    </ul>
+  </div>
+
   <p>私はプログラミング未経験の会社員で、AI（Claude Code）と一緒に、1日1回いきなり届く通知でスクワット10回をするアプリ「Do Squats」を作っています。この記事では、テスターさんから届いた4つの声と、それをどう直したかを書きます。</p>
 
-  <h2>届いた4つの声</h2>
+  <h2>テスターから届いた4つのフィードバック</h2>
   <ol>
     <li>記録をシェアする画像の、カレンダーの色の意味が分からない</li>
     <li>グループで、まだやっていない人がいるのに「全員クリア！」の通知が来た</li>
@@ -55,7 +136,7 @@
   </ol>
   <p>1と2は日本の友だちから、3と4は海外の開発者コミュニティのテスターさんからです。</p>
 
-  <h2>英語の3行を、AI に「どこのこと？」と聞いた</h2>
+  <h2>登録画面で離脱される原因は？英語の3行を AI に読み解いてもらった</h2>
   <p>3の英語を読んでも、どの画面の話か私にはピンと来ませんでした。そこで、そのまま AI に貼って聞きました。AI はアプリの中身を読んで、こう答えました。</p>
   <ul>
     <li>説明スライドの3枚目で言語を切り替えても、見ていたページが保たれていた（これは褒め言葉）</li>
@@ -64,10 +145,10 @@
   </ul>
   <p>私は自分のスマホで何十回もこの画面を通っています。でも、作った本人は「キーボードを閉じればいい」と知っているので、詰まったことに気づけません。</p>
 
-  <h2>「全員クリア！」は、全員そろっていなかった</h2>
+  <h2>通知のバグ：「全員クリア！」は全員そろっていなかった</h2>
   <p>Do Squats は、通知を受け取る時間を自分で決められます。海外の人には、その地域の時間でお題が届きます。ところが「全員クリア」の判定は、<strong>同じタイミングでお題を受け取った人だけ</strong>を見ていました。朝の人たちがそろった時点で「全員クリア！」が届き、夜に通知が来る人はまだやってすらいない、ということが起きていたんです。</p>
 
-  <h2>直し方は、自分で決めた</h2>
+  <h2>オンボーディングと通知の改善：直し方は自分で決めた</h2>
   <p>AI はいきなり直さず、4つそれぞれに原因と直し方の案を出してきました。</p>
   <div class="box">
     <ul>
@@ -80,12 +161,19 @@
   <p>4つめは「ホームの練習ボタンを目立たせるだけ」と「登録の直後に試しの画面を挟む」の2案でした。私は後者を選びました。このアプリは通知が来て初めてスクワットをするので、今までは<strong>本番の通知が来るまで、スマホが回数を数える感じを一度も体験できなかった</strong>からです。</p>
   <p>本番のデータベースを変えるところだけは、AI は手を止めて「何が変わるか」を説明し、私の OK を待ってから反映しました。</p>
 
-  <h2>今回わかったこと</h2>
+  <h2>個人開発でテスターの声を活かす4つのコツ</h2>
   <ul>
     <li><strong>作った本人は、詰まる場所に気づけない。</strong>初めての人の「やめました」は、どんな確認より正確でした。</li>
     <li><strong>英語のフィードバックも、AI に貼ればいい。</strong>アプリの中身と照らし合わせて、どこのことか教えてくれます。</li>
     <li><strong>褒め言葉も、ちゃんと届いている。</strong>地味な部分を見てくれている人がいました。</li>
     <li><strong>直し方を決めるのは自分。</strong>コードが書けなくても、使う人を想像して選ぶのは自分の仕事です。</li>
+  </ul>
+
+  <h2>あわせて読みたい</h2>
+  <ul>
+    <li><a href="/column/closed-test-testers/">テスターが2人しか集まらなかった個人開発者が、Google Play の「12人×14日」をクリアするまで</a></li>
+    <li><a href="/column/overnight-with-claude-code/">「寝るから全部やっておいて」とClaude Codeに丸投げしたら、朝にはアプリの修正が配信まで終わっていた</a></li>
+    <li><a href="/column/how-to-ask-ai/">プログラミング未経験の私が、AI にアプリを作ってもらうときに気をつけている8つのこと</a></li>
   </ul>
 
   <p>この話は note にも書いています：<a href="https://note.com/dosquats/n/n2794adaa887d" target="_blank" rel="noopener">海外のテスターから届いた英語の3行で、私のアプリが「登録の手前」で人を逃していたと知った【非エンジニアの個人開発】</a></p>
