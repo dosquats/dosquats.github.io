@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海外のテスターから届いた英語の3行で、アプリが「登録の手前」で人を逃していたと知った｜Do Squats コラム</title>
+<meta name="description" content="「I stopped before signup.」海外のテスターの一言で、名前を入れる画面でキーボードがボタンを隠していたと分かった。テスターから届いた4つの声と、AI と一緒に直した記録。非エンジニアの個人開発。">
+<meta property="og:title" content="海外のテスターから届いた英語の3行で、アプリが「登録の手前」で人を逃していたと知った">
+<meta property="og:description" content="作った本人は、詰まる場所に気づけない。テスターの4つの声と、直し方を自分で決めた話。Do Squats の開発記。">
+<meta property="og:image" content="https://dosquatsapp.com/img/column-tester-feedback-before-signup.png">
+<meta property="og:url" content="https://dosquatsapp.com/column/tester-feedback-before-signup/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dosquatsapp.com/column/tester-feedback-before-signup/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/column.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "海外のテスターから届いた英語の3行で、アプリが「登録の手前」で人を逃していたと知った",
+  "datePublished": "2026-12-22",
+  "inLanguage": "ja",
+  "author": { "@type": "Organization", "name": "Do Squats" },
+  "publisher": { "@type": "Organization", "name": "Do Squats" },
+  "mainEntityOfPage": "https://dosquatsapp.com/column/tester-feedback-before-signup/"
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="wordmark" href="/ja/"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
+  <nav><a href="/column/">コラム</a><a href="/ja/#beta">テストに参加</a></nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/ja/">ホーム</a> › <a href="/column/">コラム</a></p>
+  <h1>海外のテスターから届いた英語の3行で、アプリが「登録の手前」で人を逃していたと知った</h1>
+  <p class="meta"><span class="tag">開発記</span>2026年12月22日 · Do Squats 開発者</p>
+
+  <img src="/img/column-tester-feedback-before-signup.png" alt="" width="1280" height="670" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <p class="lead">ある朝、テスターさんから英語のメッセージが届いていました。最後の一文は<strong>「I stopped before signup.（登録する前にやめました）」</strong>。アプリを入れて、説明を読んで、名前を入れる画面まで来てくれた人が、あと1タップのところで帰ってしまっていたんです。</p>
+
+  <p>私はプログラミング未経験の会社員で、AI（Claude Code）と一緒に、1日1回いきなり届く通知でスクワット10回をするアプリ「Do Squats」を作っています。この記事では、テスターさんから届いた4つの声と、それをどう直したかを書きます。</p>
+
+  <h2>届いた4つの声</h2>
+  <ol>
+    <li>記録をシェアする画像の、カレンダーの色の意味が分からない</li>
+    <li>グループで、まだやっていない人がいるのに「全員クリア！」の通知が来た</li>
+    <li>名前を入れる画面で、キーボードが「同意」と「決定」ボタンを隠した</li>
+    <li>使い方を、読むより触って分かる仕掛けがほしい</li>
+  </ol>
+  <p>1と2は日本の友だちから、3と4は海外の開発者コミュニティのテスターさんからです。</p>
+
+  <h2>英語の3行を、AI に「どこのこと？」と聞いた</h2>
+  <p>3の英語を読んでも、どの画面の話か私にはピンと来ませんでした。そこで、そのまま AI に貼って聞きました。AI はアプリの中身を読んで、こう答えました。</p>
+  <ul>
+    <li>説明スライドの3枚目で言語を切り替えても、見ていたページが保たれていた（これは褒め言葉）</li>
+    <li>通知の許可で「あとで」を押したあと、名前を入れる画面でキーボードが自動で出た</li>
+    <li>画面がスクロールできず、キーボードが同意のチェックと決定ボタンを隠していた</li>
+  </ul>
+  <p>私は自分のスマホで何十回もこの画面を通っています。でも、作った本人は「キーボードを閉じればいい」と知っているので、詰まったことに気づけません。</p>
+
+  <h2>「全員クリア！」は、全員そろっていなかった</h2>
+  <p>Do Squats は、通知を受け取る時間を自分で決められます。海外の人には、その地域の時間でお題が届きます。ところが「全員クリア」の判定は、<strong>同じタイミングでお題を受け取った人だけ</strong>を見ていました。朝の人たちがそろった時点で「全員クリア！」が届き、夜に通知が来る人はまだやってすらいない、ということが起きていたんです。</p>
+
+  <h2>直し方は、自分で決めた</h2>
+  <p>AI はいきなり直さず、4つそれぞれに原因と直し方の案を出してきました。</p>
+  <div class="box">
+    <ul>
+      <li><strong>カレンダーの色</strong>：画像に「● CLEARED ● SHIELD ● MISSED」の色の見本を入れた</li>
+      <li><strong>全員クリア</strong>：同じ日のお題について、グループ全員が終わってから通知する（まだ届いていない人がいたら待つ）</li>
+      <li><strong>キーボード</strong>：画面をスクロールできるようにして、キーボードが出てもボタンまで届くように</li>
+      <li><strong>触って分かる仕掛け</strong>：登録した直後に「試しに3回やってみよう」の画面を挟む（スキップもできる）</li>
+    </ul>
+  </div>
+  <p>4つめは「ホームの練習ボタンを目立たせるだけ」と「登録の直後に試しの画面を挟む」の2案でした。私は後者を選びました。このアプリは通知が来て初めてスクワットをするので、今までは<strong>本番の通知が来るまで、スマホが回数を数える感じを一度も体験できなかった</strong>からです。</p>
+  <p>本番のデータベースを変えるところだけは、AI は手を止めて「何が変わるか」を説明し、私の OK を待ってから反映しました。</p>
+
+  <h2>今回わかったこと</h2>
+  <ul>
+    <li><strong>作った本人は、詰まる場所に気づけない。</strong>初めての人の「やめました」は、どんな確認より正確でした。</li>
+    <li><strong>英語のフィードバックも、AI に貼ればいい。</strong>アプリの中身と照らし合わせて、どこのことか教えてくれます。</li>
+    <li><strong>褒め言葉も、ちゃんと届いている。</strong>地味な部分を見てくれている人がいました。</li>
+    <li><strong>直し方を決めるのは自分。</strong>コードが書けなくても、使う人を想像して選ぶのは自分の仕事です。</li>
+  </ul>
+
+  <p>この話は note にも書いています：<a href="https://note.com/dosquats/n/n2794adaa887d" target="_blank" rel="noopener">海外のテスターから届いた英語の3行で、私のアプリが「登録の手前」で人を逃していたと知った【非エンジニアの個人開発】</a></p>
+
+  <a class="cta" href="/ja/#beta">Do Squats のテストに参加する（無料）</a>
+  <p class="note" style="text-align:center">Android は Google Play、iPhone は TestFlight で入れられます。</p>
+</main>
+
+<footer>
+  <a href="/column/">コラム一覧</a><a href="/ja/">Do Squats トップ</a><a href="/privacy.html">プライバシーポリシー</a><a href="mailto:dosquats.support@gmail.com">お問い合わせ</a>
+  <p>© 2026 Do Squats</p>
+</footer>
+</body>
+</html>
