@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIのビルド失敗を繰り返さない方法。非エンジニアがClaude Codeに作らせた「ビルド前チェック」【iPhone・Android】｜Do Squats コラム</title>
+<meta name="description" content="Expo（EAS）の Android ビルドが失敗した原因は、iPhone 用の許可の説明文が Android に混ざっていたことでした。「直して」ではなく「二度と同じ失敗をしない仕組み」を Claude Code に頼み、iPhone と Android の設定の混ざりを確かめるビルド前チェックを作った、非エンジニアの個人開発の記録。">
+<meta property="og:title" content="AIのビルド失敗を繰り返さない方法。非エンジニアがClaude Codeに作らせた「ビルド前チェック」">
+<meta property="og:description" content="30分待ったビルドが失敗した日。「直して」で終わらせず、次から同じ失敗をしない仕組みを AI に頼んだ話。Do Squats の開発記。">
+<meta property="og:image" content="https://dosquatsapp.com/img/column-ai-build-check.png">
+<meta property="og:url" content="https://dosquatsapp.com/column/ai-build-check/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dosquatsapp.com/column/ai-build-check/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/column.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "AIのビルド失敗を繰り返さない方法。非エンジニアがClaude Codeに作らせた「ビルド前チェック」",
+  "description": "iPhone 用の設定が Android に混ざってビルドが失敗した原因と、同じ失敗を防ぐビルド前チェックの記録。",
+  "image": ["https://dosquatsapp.com/img/column-ai-build-check.png"],
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "ja",
+  "keywords": ["Claude Code", "非エンジニア", "個人開発", "ビルド", "エラー", "再発防止", "Expo", "EAS Build", "iPhone", "Android"],
+  "about": [{"@type": "Thing", "name": "アプリのビルド"}, {"@type": "Thing", "name": "再発防止"}, {"@type": "Thing", "name": "個人開発"}],
+  "author": { "@type": "Organization", "name": "Do Squats", "url": "https://dosquatsapp.com/ja/" },
+  "publisher": { "@type": "Organization", "name": "Do Squats", "logo": { "@type": "ImageObject", "url": "https://dosquatsapp.com/apple-touch-icon.png" } },
+  "mainEntityOfPage": "https://dosquatsapp.com/column/ai-build-check/",
+  "isPartOf": { "@type": "Blog", "name": "Do Squats コラム", "url": "https://dosquatsapp.com/column/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://dosquatsapp.com/ja/" },
+    { "@type": "ListItem", "position": 2, "name": "コラム", "item": "https://dosquatsapp.com/column/" },
+    { "@type": "ListItem", "position": 3, "name": "AIのビルド失敗を繰り返さない方法。非エンジニアがClaude Codeに作らせた「ビルド前チェック」", "item": "https://dosquatsapp.com/column/ai-build-check/" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="wordmark" href="/ja/"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
+  <nav><a href="/column/">コラム</a><a href="/ja/#beta">テストに参加</a></nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/ja/">ホーム</a> › <a href="/column/">コラム</a></p>
+  <h1>AIのビルド失敗を繰り返さない方法。非エンジニアがClaude Codeに作らせた「ビルド前チェック」【iPhone・Android】</h1>
+  <p class="meta"><span class="tag">開発記</span>2026年12月23日 · Do Squats 開発者</p>
+
+  <img src="/img/column-ai-build-check.png" alt="" width="1280" height="670" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <p class="lead">アプリの新しい本体を Google Play のテストに出すために、30分ほど待っていたときのこと。AI（Claude Code）から届いたのは<strong>「ビルドが失敗していました」</strong>の一言でした。そのとき私が頼んだのは、「直して」ではなく<strong>「次から同じ失敗をしないように、チェックしておいて」</strong>でした。</p>
+
+  <div class="box">
+    <p><strong>この記事でわかること</strong></p>
+    <ul>
+      <li>Expo（EAS）の Android ビルドが失敗した、意外な原因</li>
+      <li>iPhone と Android の設定が混ざらないようにする「ビルド前チェック」の中身</li>
+      <li>AI に「直して」ではなく「再発しない仕組み」を頼むと何が変わるか</li>
+      <li>チェックが本当に効くかを、わざと失敗させて確かめる方法</li>
+    </ul>
+  </div>
+
+  <p>私はプログラミング未経験の会社員で、AI と一緒に、1日1回いきなり届く通知でスクワット10回をするアプリ「Do Squats」を作っています。</p>
+
+  <h2>そもそも「ビルド」とは</h2>
+  <p>AI が書いたプログラムを、スマホに入れられる「アプリの本体」の形にまとめる作業です。私のアプリは Expo というサービスのクラウドで作っていて、1回に15〜30分かかります。ふだんの小さな修正は「更新」としてスマホに届けられますが、新しい部品を入れるときだけは本体ごと作り直す必要があります。</p>
+
+  <h2>ビルド失敗の原因は「iPhone 用の文が Android に混ざっていた」</h2>
+  <p>AI はビルドの記録を読んで、原因をすぐに見つけました。アプリには「スクワットを数えるためにモーションセンサーを使います」のような、<strong>許可をお願いする説明文</strong>があります。iPhone の審査のために日本語と英語で足した文です。</p>
+  <p>ところが、この文が「iPhone 用」と分けて書かれていなかったため、<strong>Android の本体にも入っていました</strong>。Android のビルドの最後にある自動チェックが、これを誤りとして止めていたんです。説明文を「iPhone だけ」と分けて書き直すと、2回目のビルドは成功し、Google の審査も通りました。</p>
+
+  <h2>不安をそのまま AI に送った</h2>
+  <p>直ってほっとしたあと、ふと不安になりました。<strong>逆に、iPhone のビルドのときに Android の設定と混ざって失敗したり、審査で落ちたりしないかな？</strong> 私はコードを見ても違いがわかりません。そこで、思ったことをそのまま送りました。</p>
+  <div class="box">
+    <p>「次はビルド間違えないように、逆に iPhone 側のビルドを今後やるときに Android のやつと混同して間違えないかとか不安なので、そこら辺も細かくチェックはしといた方がいいかもね」</p>
+  </div>
+
+  <h2>AI が作った「ビルド前チェック」の中身</h2>
+  <p>AI は、ビルドを始める前に動かすチェックを作りました。結果は私にもわかる言葉で出ます。</p>
+  <ul>
+    <li><strong>今回と同じ混ざり</strong>：説明文が iPhone 用と Android 用に分かれているか。Android に iPhone 用の文が入っていないか</li>
+    <li><strong>iPhone</strong>：許可の説明が日本語・英語でそろっているか（足りないと審査で落ちる）</li>
+    <li><strong>Android</strong>：写真の権限が入っていないか（Google Play の規約）</li>
+    <li><strong>共通</strong>：秘密のファイルがビルドに送られないか。プログラムに型のまちがいがないか</li>
+  </ul>
+  <p>いちばん感心したのは、AI が<strong>わざと失敗の前の状態に戻して、チェックがちゃんと止めるかまで確かめていた</strong>ことです。「✖ Android に iPhone 用の文が入っている（ビルドの最後で止まる）」と出るのを確かめてから、元に戻していました。このルールは AI の記憶にも残してもらい、次からビルドの前には必ずこのチェックを通します。</p>
+
+  <h2>AI に失敗の再発防止を頼むときの4つのコツ</h2>
+  <ul>
+    <li><strong>失敗の原因は AI に読んでもらう。</strong>英語の長いビルドの記録から、原因の1行を見つけて説明してくれます。</li>
+    <li><strong>不安は、そのまま言葉にして送る。</strong>ぼんやりした不安でも大丈夫です。</li>
+    <li><strong>「直して」で終わらせない。</strong>1回の失敗を仕組みに変えると、次は同じことで30分を失わずに済みます。</li>
+    <li><strong>チェックが本当に効くかも確かめてもらう。</strong>わざと失敗させて、ちゃんと止まるかまで見ると安心です。</li>
+  </ul>
+
+  <h2>あわせて読みたい</h2>
+  <ul>
+    <li><a href="/column/tester-feedback-before-signup/">アプリが登録の手前で離脱される原因はキーボードだった。テスターの英語フィードバックで直した4つの改善【個人開発×Claude Code】</a></li>
+    <li><a href="/column/overnight-with-claude-code/">「寝るから全部やっておいて」とClaude Codeに丸投げしたら、朝にはアプリの修正が配信まで終わっていた</a></li>
+    <li><a href="/column/how-to-ask-ai/">プログラミング未経験の私が、AI にアプリを作ってもらうときに気をつけている8つのこと</a></li>
+  </ul>
+
+  <p>この話は note にも書いています：<a href="https://note.com/dosquats/n/n86586beb479e" target="_blank" rel="noopener">AI のビルドが失敗した。私が頼んだのは「直して」ではなく「二度と同じ失敗をしない仕組み」だった【非エンジニアの個人開発】</a></p>
+
+  <a class="cta" href="/ja/#beta">Do Squats のテストに参加する（無料）</a>
+  <p class="note" style="text-align:center">Android は Google Play、iPhone は TestFlight で入れられます。</p>
+</main>
+
+<footer>
+  <a href="/column/">コラム一覧</a><a href="/ja/">Do Squats トップ</a><a href="/privacy.html">プライバシーポリシー</a><a href="mailto:dosquats.support@gmail.com">お問い合わせ</a>
+  <p>© 2026 Do Squats</p>
+</footer>
+</body>
+</html>
