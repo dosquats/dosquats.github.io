@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#ff7a1a">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -20,7 +20,10 @@
 <link rel="alternate" hreflang="ja" href="https://dosquatsapp.com/ja/">
 <link rel="alternate" hreflang="x-default" href="https://dosquatsapp.com/">
 <link rel="canonical" href="https://dosquatsapp.com/ja/">
-<link rel="preload" as="image" href="/img/share.webp">
+<link rel="preload" as="image" href="/img/count-ja.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
 <link rel="stylesheet" href="/home.css">
 <script type="application/ld+json">
 {
@@ -80,11 +83,11 @@
 <body>
 
 <header class="nav">
-  <a class="wordmark" href="#top" aria-label="Do Squats"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
+  <a class="wordmark" href="#top" aria-label="Do Squats">Do Squats</a>
   <nav class="nav-links">
     <a href="#how"><span data-l="en">How it works</span><span data-l="ja">遊び方</span></a>
     <a href="#features"><span data-l="en">Features</span><span data-l="ja">特徴</span></a>
-    <a href="#faq">FAQ</a>
+    <a href="#faq"><span data-l="en">FAQ</span><span data-l="ja">よくある質問</span></a>
     <a href="/column/"><span data-l="en">Blog (JP)</span><span data-l="ja">コラム</span></a>
   </nav>
   <div class="lang-switch" role="group" aria-label="Language">
@@ -95,204 +98,165 @@
 
 <main id="top">
 
-  <!-- ===== HERO ===== -->
+  <!-- ===== 一番上：通知が届いた瞬間（オレンジ一面＋大きなタイマー） ===== -->
   <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="dot"></span><span data-l="en">Free beta now open · Android &amp; iPhone</span><span data-l="ja">Android・iPhone でテスト版 公開中</span></p>
+    <div class="hero-inner">
+      <div class="push" role="img" aria-label="Do Squats notification">
+        <img src="/apple-touch-icon.png" alt="" width="40" height="40">
+        <div>
+          <p class="push-head"><b>Do Squats</b><span data-l="en">now</span><span data-l="ja">今</span></p>
+          <p class="push-body"><span data-l="en">Squat time! 10 squats within 5 minutes.</span><span data-l="ja">スクワットの時間！5分以内に10回。</span></p>
+        </div>
+      </div>
+
       <h1>
-        <span data-l="en">Your phone buzzes.<br><em>Squat.</em><br>Right now.</span>
-        <span data-l="ja">通知が来たら、<br><em>即スクワット。</em></span>
+        <span data-l="en">Your phone buzzes.<br>Squat. Right now.</span>
+        <span data-l="ja">通知が来たら、<br>即スクワット。</span>
       </h1>
       <p class="lead">
-        <span data-l="en">One surprise mission a day. 10 squats in 5 minutes. Your phone counts the reps — race your friends, and if you skip, everyone knows.</span>
+        <span data-l="en">One surprise mission a day. 10 squats in 5 minutes. Your phone counts the reps. Race your friends, and if you skip, everyone knows.</span>
         <span data-l="ja">1日1回、いつ来るかわからないお題。5分以内にスクワット10回。回数はスマホが数えます。友だちと速さを競って、サボったらみんなにバレる。</span>
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#beta"><span data-l="en">Join the beta</span><span data-l="ja">テスターになる</span></a>
-        <a class="btn btn-ghost" href="#how"><span data-l="en">How it works</span><span data-l="ja">遊び方を見る</span></a>
+        <a class="btn btn-ink" href="#beta"><span data-l="en">Join the free beta</span><span data-l="ja">無料のテストに参加する</span></a>
+        <a class="link-ink" href="#how"><span data-l="en">See how it works</span><span data-l="ja">遊び方を見る</span></a>
       </div>
-      <dl class="stats">
-        <div><dt>10</dt><dd><span data-l="en">squats</span><span data-l="ja">回</span></dd></div>
-        <div><dt>5:00</dt><dd><span data-l="en">to finish</span><span data-l="ja">以内</span></dd></div>
-        <div><dt>1×</dt><dd><span data-l="en">a day, at random</span><span data-l="ja">1日1回・ランダム</span></dd></div>
-      </dl>
+      <p class="hero-note"><span data-l="en">Android and iPhone</span><span data-l="ja">Android と iPhone で使えます</span></p>
     </div>
 
-    <div class="hero-visual" aria-hidden="true">
-      <div class="glow"></div>
-      <div class="phone phone-back">
-        <img src="/img/share.webp" alt="" width="640" height="1138" loading="eager">
-      </div>
-      <div class="phone phone-front">
-        <img data-l="en" src="/img/alert-en.webp" alt="" width="640" height="1282">
-        <img data-l="ja" src="/img/alert-ja.webp" alt="" width="640" height="1282">
-      </div>
-      <div class="timer-chip"><span class="bolt">⚡</span> <span id="timer">4:59</span></div>
+    <div class="hero-clock" aria-hidden="true">
+      <span id="timer">4:59</span>
     </div>
   </section>
 
-  <!-- ===== MARQUEE ===== -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>10 SQUATS</span><i>●</i><span>5 MINUTES</span><i>●</i><span>ONCE A DAY</span><i>●</i><span>NO EXCUSES</span><i>●</i>
-      <span>10 SQUATS</span><i>●</i><span>5 MINUTES</span><i>●</i><span>ONCE A DAY</span><i>●</i><span>NO EXCUSES</span><i>●</i>
-    </div>
-  </div>
-
-  <!-- ===== WHY ===== -->
+  <!-- ===== なぜ ===== -->
   <section class="section why">
     <p class="why-text">
-      <span data-l="en">Workout plans die in your notes app.<br><em>A buzz from your friends doesn't.</em></span>
-      <span data-l="ja">ひとりの筋トレは、続かない。<br><em>友だちからの通知なら、やるしかない。</em></span>
+      <span data-l="en">Workout plans die in your notes app.<br>A buzz from your friends doesn't.</span>
+      <span data-l="ja">ひとりの筋トレは、続かない。<br>友だちからの通知なら、やるしかない。</span>
     </p>
-    <div class="why-points">
-      <div><b>⚡</b><p><span data-l="en">No planning. The mission finds you.</span><span data-l="ja">予定はいらない。お題のほうからやって来る。</span></p></div>
-      <div><b>⏱️</b><p><span data-l="en">Under a minute. No gym, no gear.</span><span data-l="ja">1分かからない。ジムも道具もいらない。</span></p></div>
-      <div><b>👀</b><p><span data-l="en">Your friends are watching.</span><span data-l="ja">友だちが見ている。</span></p></div>
-    </div>
+    <ul class="why-points">
+      <li><span data-l="en">No planning. The mission finds you.</span><span data-l="ja">予定はいらない。お題のほうからやって来る。</span></li>
+      <li><span data-l="en">Under a minute. No gym, no gear.</span><span data-l="ja">1分かからない。ジムも道具もいらない。</span></li>
+      <li><span data-l="en">Your friends can see if you did it.</span><span data-l="ja">やったかどうか、友だちに見える。</span></li>
+    </ul>
   </section>
 
-  <!-- ===== HOW IT WORKS ===== -->
-  <section id="how" class="section">
-    <p class="kicker">01 — <span data-l="en">How it works</span><span data-l="ja">遊び方</span></p>
-    <h2><span data-l="en">Three steps. Zero excuses.</span><span data-l="ja">やることは3つだけ。</span></h2>
+  <!-- ===== 遊び方：実際の時刻で並べる ===== -->
+  <section id="how" class="section how">
+    <h2><span data-l="en">From buzz to done in about a minute.</span><span data-l="ja">通知から、だいたい1分で終わる。</span></h2>
 
-    <ol class="steps">
-      <li class="step">
-        <div class="step-shot">
+    <ol class="timeline">
+      <li>
+        <time>12:43:00</time>
+        <div class="tl-shot">
           <img data-l="en" src="/img/alert-en.webp" alt="Mission alert screen" width="640" height="1282" loading="lazy">
           <img data-l="ja" src="/img/alert-ja.webp" alt="お題の通知の画面" width="640" height="1282" loading="lazy">
         </div>
-        <span class="step-no">01</span>
-        <h3><span data-l="en">The alert drops</span><span data-l="ja">お題が届く</span></h3>
-        <p><span data-l="en">Once a day, at a random time, everyone in your group gets the same mission. The clock starts now.</span><span data-l="ja">1日1回、ランダムな時間に、グループ全員へ同じお題が届きます。そこから5分のカウントダウン。</span></p>
+        <h3><span data-l="en">The mission arrives</span><span data-l="ja">お題が届く</span></h3>
+        <p><span data-l="en">Once a day, at a random time, everyone in your group gets the same mission. You have 5 minutes.</span><span data-l="ja">1日1回、ランダムな時間に、グループ全員へ同じお題が届きます。ここから5分のカウントダウン。</span></p>
       </li>
-      <li class="step">
-        <div class="step-shot">
+      <li>
+        <time>12:43:05</time>
+        <div class="tl-shot">
           <img data-l="en" src="/img/count-en.webp" alt="Counting screen" width="640" height="1282" loading="lazy">
           <img data-l="ja" src="/img/count-ja.webp" alt="カウント中の画面" width="640" height="1282" loading="lazy">
         </div>
-        <span class="step-no">02</span>
         <h3><span data-l="en">Your phone counts</span><span data-l="ja">スマホが数える</span></h3>
         <p><span data-l="en">Hold your phone at your chest and squat. The motion sensor counts every rep — even with the screen off.</span><span data-l="ja">スマホを胸に持ってしゃがむだけ。モーションセンサーが1回ずつ数えます。画面を消してもOK。</span></p>
       </li>
-      <li class="step">
-        <div class="step-shot">
+      <li>
+        <time>12:44:12</time>
+        <div class="tl-shot">
           <img data-l="en" src="/img/clear-en.webp" alt="Clear screen" width="640" height="1282" loading="lazy">
           <img data-l="ja" src="/img/clear-ja.webp" alt="クリアの画面" width="640" height="1282" loading="lazy">
         </div>
-        <span class="step-no">03</span>
-        <h3><span data-l="en">See who did it</span><span data-l="ja">誰がやったか丸見え</span></h3>
-        <p><span data-l="en">Fastest time wins the day. Skippers get exposed in the group timeline. React, tease, repeat.</span><span data-l="ja">一番速い人がその日の1位。サボった人はグループのタイムラインでバレます。スタンプで煽り合おう。</span></p>
+        <h3><span data-l="en">Everyone sees who did it</span><span data-l="ja">誰がやったか丸見え</span></h3>
+        <p><span data-l="en">Fastest time wins the day. Skippers show up in the group timeline. React, tease, repeat.</span><span data-l="ja">一番速い人がその日の1位。サボった人はグループのタイムラインでバレます。スタンプで煽り合おう。</span></p>
       </li>
     </ol>
   </section>
 
-  <!-- ===== FEATURES ===== -->
-  <section id="features" class="section">
-    <p class="kicker">02 — <span data-l="en">Features</span><span data-l="ja">特徴</span></p>
-    <h2><span data-l="en">Built for friends who push each other.</span><span data-l="ja">友だちと続けるための仕掛け。</span></h2>
+  <!-- ===== 特徴 ===== -->
+  <section id="features" class="section features">
+    <h2><span data-l="en">Made for friends who push each other.</span><span data-l="ja">友だちと続けるための仕掛け。</span></h2>
 
-    <div class="bento">
-      <article class="card card-wide card-group">
-        <div class="card-text">
-          <h3><span data-l="en">Group timeline &amp; chat</span><span data-l="ja">グループのタイムラインとトーク</span></h3>
-          <p><span data-l="en">Every mission becomes a post. Who cleared, how fast, who skipped — plus chat and 40 reaction stamps.</span><span data-l="ja">お題ごとに、誰が何秒でクリアしたか、誰がサボったかが並びます。トークと40種類のスタンプで盛り上がれます。</span></p>
-        </div>
-        <div class="card-shot">
-          <img data-l="en" src="/img/group-en.webp" alt="Group timeline" width="640" height="1282" loading="lazy">
-          <img data-l="ja" src="/img/group-ja.webp" alt="グループのタイムライン" width="640" height="1282" loading="lazy">
-        </div>
-      </article>
-
-      <article class="card">
-        <span class="card-emoji">🚃</span>
-        <h3><span data-l="en">Stealth mode</span><span data-l="ja">ステルスモード</span></h3>
-        <p><span data-l="en">On a train or at work? Do 20 calf raises instead. Nobody will notice.</span><span data-l="ja">電車やオフィスでは、かかと上げ20回でもOK。周りにバレません。</span></p>
-      </article>
-
-      <article class="card card-items">
-        <h3><span data-l="en">Items to mess with friends</span><span data-l="ja">友だちを揺さぶるアイテム</span></h3>
-        <ul class="items">
-          <li><span>🛡️</span><b data-l="en">Shield</b><b data-l="ja">シールド</b><small data-l="en">Skip without breaking the streak</small><small data-l="ja">サボっても記録が切れない</small></li>
-          <li><span>🔁</span><b data-l="en">Revenge Ticket</b><b data-l="ja">リベンジ券</b><small data-l="en">Missed it? Win it back within 24h</small><small data-l="ja">逃しても24時間以内に取り返す</small></li>
-          <li><span>💣</span><b data-l="en">Squat Bomb</b><b data-l="ja">スクワット爆弾</b><small data-l="en">Send a friend a surprise mission</small><small data-l="ja">友だちに抜き打ちのお題を送る</small></li>
-          <li><span>💥</span><b data-l="en">Group Bomb</b><b data-l="ja">グループ爆弾</b><small data-l="en">Hit the whole group at once</small><small data-l="ja">グループ全員に一斉に</small></li>
-        </ul>
-        <p class="fine"><span data-l="en">Free: watch a short ad to get a random item — 3 per day, or 4 when you finish an extra set.</span><span data-l="ja">無料：短い広告を見るとランダムで1つもらえます（1日3回、おかわりを達成した日は4回）。</span></p>
-      </article>
-
-      <article class="card card-share">
-        <div class="card-text">
-          <h3><span data-l="en">Share your record</span><span data-l="ja">記録をシェア</span></h3>
-          <p><span data-l="en">Turn every clear into a story-ready card with your time, streak and rank.</span><span data-l="ja">タイム・連続日数・順位を重ねた画像を作って、ストーリーズにそのまま投稿。</span></p>
-        </div>
-        <img class="share-img" src="/img/share.webp" alt="Share card" width="640" height="1138" loading="lazy">
-      </article>
-
-      <article class="card">
-        <span class="card-emoji">🔥</span>
-        <h3><span data-l="en">Streaks &amp; rankings</span><span data-l="ja">連続記録とランキング</span></h3>
-        <p><span data-l="en">Keep your streak alive. Weekly rankings and titles like “Instant” and “Fastest”.</span><span data-l="ja">連続日数を伸ばそう。週間ランキングや「即レス」「最速」などの称号も。</span></p>
-      </article>
-
-      <article class="card">
-        <span class="card-emoji">🔒</span>
-        <h3><span data-l="en">Private by design</span><span data-l="ja">プライバシーに配慮</span></h3>
-        <p><span data-l="en">Raw sensor data never leaves your phone. Only your group can see your records.</span><span data-l="ja">センサーの生データはスマホの外に出ません。記録が見えるのはグループのメンバーだけ。</span></p>
-      </article>
-
-      <article class="card">
-        <span class="card-emoji">💪</span>
-        <h3><span data-l="en">Extra sets</span><span data-l="ja">おかわり</span></h3>
-        <p><span data-l="en">Want more? Pick 10, 20, 30 or 50 extra reps after you clear. They add to your total — and earn you one more ad for an item that day.</span><span data-l="ja">物足りない日は、クリアのあとに10・20・30・50回から選んで追加。合計回数に入って、その日の広告も1回増えます。</span></p>
-      </article>
-
-      <article class="card">
-        <span class="card-emoji">📖</span>
-        <h3><span data-l="en">Form tips built in</span><span data-l="ja">正しいやり方とコツ</span></h3>
-        <p><span data-l="en">Simple tips for squats, heel raises and breathing, right in the app. Great if you're just getting started.</span><span data-l="ja">スクワット・かかと上げのフォームと呼吸のコツを、アプリの中で確認できます。初めての人も安心。</span></p>
-      </article>
-
-      <article class="card">
-        <span class="card-emoji">🙅</span>
-        <h3><span data-l="en">No forced ads</span><span data-l="ja">勝手に広告は出ない</span></h3>
-        <p><span data-l="en">No pop-up ads after your workout. You only watch one if you want an item.</span><span data-l="ja">スクワットのあとに広告が割り込むことはありません。見るのは、アイテムがほしいときだけ。</span></p>
-      </article>
+    <div class="lead-feature">
+      <div class="lf-text">
+        <h3><span data-l="en">Group timeline and chat</span><span data-l="ja">グループのタイムラインとトーク</span></h3>
+        <p><span data-l="en">Every mission becomes a post: who cleared, how fast, and who skipped. Chat and 40 reaction stamps keep it going.</span><span data-l="ja">お題ごとに、誰が何秒でクリアしたか、誰がサボったかが並びます。トークと40種類のスタンプで盛り上がれます。</span></p>
+      </div>
+      <div class="lf-shots">
+        <img data-l="en" src="/img/group-en.webp" alt="Group timeline" width="640" height="1282" loading="lazy">
+        <img data-l="ja" src="/img/group-ja.webp" alt="グループのタイムライン" width="640" height="1282" loading="lazy">
+        <img src="/img/share.webp" alt="Share card" width="640" height="1138" loading="lazy">
+      </div>
     </div>
+
+    <div class="inventory">
+      <h3><span data-l="en">Items to mess with friends</span><span data-l="ja">友だちを揺さぶるアイテム</span></h3>
+      <ul>
+        <li><span class="ic">🛡️</span><b data-l="en">Shield</b><b data-l="ja">シールド</b><small data-l="en">Skip without breaking your streak</small><small data-l="ja">サボっても記録が切れない</small></li>
+        <li><span class="ic">🔁</span><b data-l="en">Revenge Ticket</b><b data-l="ja">リベンジ券</b><small data-l="en">Missed it? Win it back within 24 hours</small><small data-l="ja">逃しても24時間以内に取り返す</small></li>
+        <li><span class="ic">💣</span><b data-l="en">Squat Bomb</b><b data-l="ja">スクワット爆弾</b><small data-l="en">Send a friend a surprise mission</small><small data-l="ja">友だちに抜き打ちのお題を送る</small></li>
+        <li><span class="ic">💥</span><b data-l="en">Group Bomb</b><b data-l="ja">グループ爆弾</b><small data-l="en">Hit the whole group at once</small><small data-l="ja">グループ全員に一斉に</small></li>
+      </ul>
+      <p class="fine"><span data-l="en">Free: watch a short ad to get a random item — 3 times a day, or 4 when you finish an extra set.</span><span data-l="ja">無料：短い広告を見るとランダムで1つもらえます（1日3回、おかわりを達成した日は4回）。</span></p>
+    </div>
+
+    <dl class="facts">
+      <div><dt><span data-l="en">🚃 Stealth mode</span><span data-l="ja">🚃 ステルスモード</span></dt><dd><span data-l="en">On a train or at work? Do 20 calf raises instead. Nobody will notice.</span><span data-l="ja">電車やオフィスでは、かかと上げ20回でもOK。周りにバレません。</span></dd></div>
+      <div><dt><span data-l="en">🔥 Streaks and rankings</span><span data-l="ja">🔥 連続記録とランキング</span></dt><dd><span data-l="en">Keep your streak alive. Weekly rankings and titles like “Instant” and “Fastest”.</span><span data-l="ja">連続日数を伸ばそう。週間ランキングや「即レス」「最速」などの称号も。</span></dd></div>
+      <div><dt><span data-l="en">📸 Share your record</span><span data-l="ja">📸 記録をシェア</span></dt><dd><span data-l="en">Turn every clear into a story-ready image with your time, streak and rank.</span><span data-l="ja">タイム・連続日数・順位を重ねた画像を作って、ストーリーズにそのまま投稿。</span></dd></div>
+      <div><dt><span data-l="en">💪 Extra sets</span><span data-l="ja">💪 おかわり</span></dt><dd><span data-l="en">Want more? Add 10, 20, 30 or 50 reps after you clear. They count toward your total.</span><span data-l="ja">物足りない日は、クリアのあとに10・20・30・50回から選んで追加。合計回数に入ります。</span></dd></div>
+      <div><dt><span data-l="en">📖 Form tips</span><span data-l="ja">📖 正しいやり方とコツ</span></dt><dd><span data-l="en">Simple tips for squats, heel raises and breathing, right in the app.</span><span data-l="ja">スクワット・かかと上げのフォームと呼吸のコツを、アプリの中で確認できます。</span></dd></div>
+      <div><dt><span data-l="en">🙅 No forced ads</span><span data-l="ja">🙅 勝手に広告は出ない</span></dt><dd><span data-l="en">No pop-up ads after your workout. You only watch one if you want an item.</span><span data-l="ja">スクワットのあとに広告が割り込むことはありません。見るのは、アイテムがほしいときだけ。</span></dd></div>
+      <div><dt><span data-l="en">🔒 Private by design</span><span data-l="ja">🔒 プライバシーに配慮</span></dt><dd><span data-l="en">Raw sensor data never leaves your phone. Only your group can see your records.</span><span data-l="ja">センサーの生データはスマホの外に出ません。記録が見えるのはグループのメンバーだけ。</span></dd></div>
+    </dl>
   </section>
 
-  <!-- ===== BETA ===== -->
+  <!-- ===== テスター募集 ===== -->
   <section id="beta" class="section beta">
-    <div class="beta-box">
-      <p class="kicker">03 — <span data-l="en">Early access</span><span data-l="ja">先行テスト</span></p>
-      <h2><span data-l="en">Testers wanted.</span><span data-l="ja">テスター募集中。</span></h2>
-      <p class="lead">
-        <span data-l="en">The free beta is open now — on Google Play for Android and on TestFlight for iPhone.</span>
-        <span data-l="ja">無料のテスト版を公開中です。Android は Google Play、iPhone は TestFlight から入れられます。</span>
-      </p>
-      <ol class="beta-steps">
-        <li><b>1</b><span data-l="en">Join our tester group with the <strong>same Google account you use on Google Play</strong>.</span><span data-l="ja"><strong>Google Play で使っている Google アカウント</strong>で、テスターのグループに参加する。</span></li>
-        <li><b>2</b><span data-l="en">Open <a href="https://play.google.com/apps/testing/app.dosquats" target="_blank" rel="noopener">the beta page</a>, tap <strong>Become a tester</strong>, then install it from Google Play.</span><span data-l="ja"><a href="https://play.google.com/apps/testing/app.dosquats" target="_blank" rel="noopener">テストのページ</a>を開いて<strong>「テスターになる」</strong>を押し、Google Play からインストールする。</span></li>
-        <li><b>3</b><span data-l="en">Keep it installed for 14 days and squat when it buzzes. That's it!</span><span data-l="ja">14日間アプリを入れたままにして、通知が来たらスクワット。それだけ！</span></li>
-      </ol>
-      <p class="iphone-note"><span data-l="en">🍎 On iPhone? Install Apple's <strong>TestFlight</strong> app from the App Store, then <a href="https://testflight.apple.com/join/g11ReTjd" target="_blank" rel="noopener">join the iPhone beta here</a>.</span><span data-l="ja">🍎 iPhone の人へ：App Store で Apple の <strong>TestFlight</strong> アプリを入れてから、<a href="https://testflight.apple.com/join/g11ReTjd" target="_blank" rel="noopener">こちらのリンクからテストに参加</a>できます。</span></p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://groups.google.com/g/dosquats-testers" target="_blank" rel="noopener"><span data-l="en">1. Join the tester group</span><span data-l="ja">① テスターのグループに参加</span></a>
-        <a class="btn btn-primary" href="https://play.google.com/apps/testing/app.dosquats" target="_blank" rel="noopener"><span data-l="en">2. Get the Android beta</span><span data-l="ja">② Android のテスト版を入れる</span></a>
-        <a class="btn btn-ghost" href="mailto:dosquats.support@gmail.com?subject=Do%20Squats%20beta"><span data-l="en">Questions? Email us</span><span data-l="ja">質問はメールで</span></a>
+    <h2><span data-l="en">Try it free before launch.</span><span data-l="ja">公開前に、無料で試せます。</span></h2>
+    <p class="beta-lead">
+      <span data-l="en">The beta is open on Google Play for Android and on TestFlight for iPhone.</span>
+      <span data-l="ja">Android は Google Play、iPhone は TestFlight からテスト版を入れられます。</span>
+    </p>
+
+    <div class="beta-cols">
+      <div class="beta-col">
+        <h3>Android</h3>
+        <ol class="beta-steps">
+          <li><span data-l="en">Join our tester group with the <strong>same Google account you use on Google Play</strong>.</span><span data-l="ja"><strong>Google Play で使っている Google アカウント</strong>で、テスターのグループに参加する。</span></li>
+          <li><span data-l="en">Open <a href="https://play.google.com/apps/testing/app.dosquats" target="_blank" rel="noopener">the beta page</a>, tap <strong>Become a tester</strong>, then install it from Google Play.</span><span data-l="ja"><a href="https://play.google.com/apps/testing/app.dosquats" target="_blank" rel="noopener">テストのページ</a>を開いて<strong>「テスターになる」</strong>を押し、Google Play からインストールする。</span></li>
+          <li><span data-l="en">Keep it installed for 14 days and squat when it buzzes.</span><span data-l="ja">14日間アプリを入れたままにして、通知が来たらスクワット。</span></li>
+        </ol>
+        <div class="cta-row">
+          <a class="btn btn-orange" href="https://groups.google.com/g/dosquats-testers" target="_blank" rel="noopener"><span data-l="en">1. Join the tester group</span><span data-l="ja">① テスターのグループに参加</span></a>
+          <a class="btn btn-orange" href="https://play.google.com/apps/testing/app.dosquats" target="_blank" rel="noopener"><span data-l="en">2. Get the Android beta</span><span data-l="ja">② Android のテスト版を入れる</span></a>
+        </div>
       </div>
-      <p class="follow-label"><span data-l="en">Follow for beta news &amp; launch updates</span><span data-l="ja">テスト開始・公開のお知らせはこちら</span></p>
-      <div class="social">
-        <a href="https://www.instagram.com/dosquats_official/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg><span>@dosquats_official</span></a>
-        <a href="https://x.com/dosquats_1207" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7 4.2H5l12 16z"/></svg><span>@dosquats_1207</span></a>
+      <div class="beta-col">
+        <h3>iPhone</h3>
+        <ol class="beta-steps">
+          <li><span data-l="en">Install Apple's <strong>TestFlight</strong> app from the App Store.</span><span data-l="ja">App Store で Apple の <strong>TestFlight</strong> アプリを入れる。</span></li>
+          <li><span data-l="en">Open the invite link below and install Do Squats.</span><span data-l="ja">下のリンクを開いて、Do Squats を入れる。</span></li>
+        </ol>
+        <div class="cta-row">
+          <a class="btn btn-orange" href="https://testflight.apple.com/join/g11ReTjd" target="_blank" rel="noopener"><span data-l="en">Join the iPhone beta</span><span data-l="ja">iPhone のテストに参加</span></a>
+        </div>
       </div>
+    </div>
+
+    <p class="beta-mail"><span data-l="en">Questions?</span><span data-l="ja">わからないことは</span> <a href="mailto:dosquats.support@gmail.com?subject=Do%20Squats%20beta">dosquats.support@gmail.com</a><span data-l="en"> and we will reply.</span><span data-l="ja"> へメールでどうぞ。</span></p>
+    <div class="social">
+      <a href="https://www.instagram.com/dosquats_official/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg><span data-l="en">News on Instagram</span><span data-l="ja">お知らせはインスタで</span></a>
+      <a href="https://x.com/dosquats_1207" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7 4.2H5l12 16z"/></svg><span data-l="en">and on X</span><span data-l="ja">X でも</span></a>
     </div>
   </section>
 
-  <!-- ===== FAQ ===== -->
-  <section id="faq" class="section">
-    <p class="kicker">04 — FAQ</p>
+  <!-- ===== よくある質問 ===== -->
+  <section id="faq" class="section faq-sec">
     <h2><span data-l="en">Questions</span><span data-l="ja">よくある質問</span></h2>
     <div class="faq">
       <details>
@@ -329,19 +293,17 @@
 </main>
 
 <footer class="footer">
-  <a class="wordmark" href="#top"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
+  <a class="wordmark" href="#top">Do Squats</a>
   <nav>
     <a href="/column/"><span data-l="en">Blog (JP)</span><span data-l="ja">コラム</span></a>
     <a href="/privacy.html"><span data-l="en">Privacy</span><span data-l="ja">プライバシーポリシー</span></a>
     <a href="/terms.html"><span data-l="en">Terms</span><span data-l="ja">利用規約</span></a>
     <a href="/delete-account.html"><span data-l="en">Delete account</span><span data-l="ja">アカウントの削除</span></a>
     <a href="mailto:dosquats.support@gmail.com"><span data-l="en">Contact</span><span data-l="ja">お問い合わせ</span></a>
+    <a href="https://www.instagram.com/dosquats_official/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://x.com/dosquats_1207" target="_blank" rel="noopener">X</a>
   </nav>
-  <div class="social social-sm">
-        <a href="https://www.instagram.com/dosquats_official/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg><span>@dosquats_official</span></a>
-        <a href="https://x.com/dosquats_1207" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7 4.2H5l12 16z"/></svg><span>@dosquats_1207</span></a>
-      </div>
-  <p class="copy"><span data-l="en">Made in Japan</span><span data-l="ja">日本でつくっています</span> · © 2026 Do Squats</p>
+  <p class="copy"><span data-l="en">Made in Japan.</span><span data-l="ja">日本でつくっています。</span> © 2026 Do Squats</p>
 </footer>
 
 <script>
@@ -353,22 +315,13 @@
       if (l !== PAGE_LANG) location.href = (l === 'ja' ? '/ja/' : '/') + location.hash;
     });
   });
-  // トップのタイマー：4:59 から1秒ずつ減る（0:00 になったらまた 4:59 から）
+  // 大きなタイマー：4:59 から1秒ずつ減る（0:00 になったらまた 4:59 から）。動きを減らす設定の人は止めたまま
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var left = 299, tEl = document.getElementById('timer');
     setInterval(function () {
       left = left > 0 ? left - 1 : 299;
       tEl.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
     }, 1000);
-  }
-  // スクロールで少しずつ表示（動きを減らす設定の人には何もしない）
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    var els = document.querySelectorAll('.why-text, .why-points > div, .step, .card, .beta-box, .faq details');
-    els.forEach(function (el) { el.classList.add('reveal'); });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (el) { io.observe(el); });
   }
 </script>
 <script src="/inapp.js"></script>
