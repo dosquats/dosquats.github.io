@@ -135,7 +135,7 @@ h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.45; font-weight: 800; }
 .inventory { margin-top: clamp(56px, 7vw, 88px); }
 .inventory ul { list-style: none; margin: 18px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .inventory li { border: 2px solid var(--ink); border-radius: 16px; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 4px; }
-.inventory .ic { font-size: 32px; line-height: 1.2; }
+.inventory .ic { width: 60px; height: 60px; border-radius: 14px; background: #0b0b0c; display: grid; place-items: center; margin-bottom: 6px; }
 .inventory b { font-size: 16px; }
 .inventory small { color: var(--sub); font-size: 14px; line-height: 1.6; }
 .fine { margin: 0; font-size: 14px; color: var(--sub); }
@@ -143,7 +143,9 @@ h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.45; font-weight: 800; }
 /* そのほかの特徴：見出しと説明の2列 */
 .facts { margin: clamp(56px, 7vw, 88px) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
 .facts div { padding: 22px 0; border-top: 1px solid var(--rule); }
-.facts dt { font-weight: 800; font-size: 18px; }
+.facts dt { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+.facts .fi { flex: none; width: 36px; height: 36px; border-radius: 10px; background: #0b0b0c; color: var(--orange); display: grid; place-items: center; }
+.facts .fi .ico { width: 22px; height: 22px; }
 .facts dd { margin: 6px 0 0; color: var(--sub); }
 
 /* ---------- テスター募集（墨色の面） ---------- */
@@ -214,3 +216,6 @@ h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.45; font-weight: 800; }
   html { scroll-behavior: auto; }
   .push { animation: none; }
 }
+
+/* アプリと同じ線アイコン（色は文字の色に合う） */
+.ico { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }

@@ -21,3 +21,6 @@ td:first-child { white-space: nowrap; font-weight: 700; }
 hr { border: none; border-top: 1px solid #3f3f46; margin: 56px 0; }
 ol, ul { padding-left: 1.4em; }
 @media (max-width: 520px) { td:first-child { white-space: normal; } }
+
+/* アプリと同じ線アイコン（色は文字の色に合う） */
+.ico { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
