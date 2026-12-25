@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blenderを一度も開かずに3D動画を作る方法。AI（Claude Code）に頼んで再生数が1,350回になるまで｜Do Squats コラム</title>
+<meta name="description" content="3D ソフトの画面を一度も開かず、Claude Code に頼むだけで 3D のショート動画を作った記録。100〜300回だった再生数が 1,350回になった理由、実際に送った頼み方、試しの1枚で直す進め方、数字の確かめ方を、非エンジニアの個人開発者が紹介します。">
+<meta property="og:title" content="Blenderを一度も開かずに3D動画を作る方法。AI（Claude Code）に頼んで再生数が1,350回になるまで">
+<meta property="og:description" content="アプリの宣伝動画が見られなかった私が、AI に 3D の雑学動画を頼んだ話。頼み方の例つき。">
+<meta property="og:image" content="https://dosquatsapp.com/img/column-3d-video-without-blender.jpg">
+<meta property="og:url" content="https://dosquatsapp.com/column/3d-video-without-blender/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dosquatsapp.com/column/3d-video-without-blender/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/column.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Blenderを一度も開かずに3D動画を作る方法。AI（Claude Code）に頼んで再生数が1,350回になるまで",
+  "description": "アプリの宣伝動画が見られなかった私が、AI に 3D の雑学動画を頼んだ話。頼み方の例つき。",
+  "image": ["https://dosquatsapp.com/img/column-3d-video-without-blender.jpg"],
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-25",
+  "inLanguage": "ja",
+  "keywords": ["Blender","Claude Code","3D動画","AI","ショート動画","非エンジニア","個人開発"],
+  "about": [{"@type":"Thing","name":"3D動画の制作"},{"@type":"Thing","name":"ショート動画"},{"@type":"Thing","name":"個人開発"}],
+  "author": { "@type": "Organization", "name": "Do Squats", "url": "https://dosquatsapp.com/ja/" },
+  "publisher": { "@type": "Organization", "name": "Do Squats", "logo": { "@type": "ImageObject", "url": "https://dosquatsapp.com/apple-touch-icon.png" } },
+  "mainEntityOfPage": "https://dosquatsapp.com/column/3d-video-without-blender/",
+  "isPartOf": { "@type": "Blog", "name": "Do Squats コラム", "url": "https://dosquatsapp.com/column/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://dosquatsapp.com/ja/" },
+    { "@type": "ListItem", "position": 2, "name": "コラム", "item": "https://dosquatsapp.com/column/" },
+    { "@type": "ListItem", "position": 3, "name": "Blenderを一度も開かずに3D動画を作る方法。AI（Claude Code）に頼んで再生数が1,350回になるまで", "item": "https://dosquatsapp.com/column/3d-video-without-blender/" }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9225539458653135" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="wordmark" href="/ja/"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
+  <nav><a href="/column/">コラム</a><a href="/ja/#beta">テストに参加</a></nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/ja/">ホーム</a> › <a href="/column/">コラム</a></p>
+  <h1>Blenderを一度も開かずに3D動画を作る方法。AI（Claude Code）に頼んで再生数が1,350回になるまで</h1>
+  <p class="meta"><span class="tag">開発記</span>2026年12月24日 · Do Squats 開発者</p>
+
+  <img src="/img/column-3d-video-without-blender.jpg" alt="" width="1280" height="671" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <p class="lead">いつもは100〜300回しか再生されない私の動画が、ある朝<strong>1,350回</strong>になっていました。「もしも重力が2倍になったら？」という 3D の雑学動画です。でも私は、3D ソフト（Blender）の画面を一度も開いていません。AI（Claude Code）に頼んで、見て、決めただけです。</p>
+
+  <div class="box">
+    <p><strong>この記事でわかること</strong></p>
+    <ul>
+      <li>アプリの宣伝動画が最初の1秒で飛ばされる理由と、変えたこと</li>
+      <li>AI に 3D 動画を作ってもらうときの頼み方（そのまま使える例つき）</li>
+      <li>何時間もかかる作業を無駄にしない「試しの1枚」の進め方</li>
+      <li>AI が出した数字を、そのまま信じてはいけない理由</li>
+    </ul>
+  </div>
+
+  <p>私はプログラミング未経験の会社員で、AI と一緒に、1日1回いきなり届く通知でスクワット10回をするアプリ「Do Squats」を作っています。</p>
+
+  <h2>アプリの宣伝動画が見られなかった理由</h2>
+  <p>前の動画は、アプリの画面を見せて「通知が来たらスクワット！」と説明するものでした。AI と見直して気づいたのは、<strong>知らないアプリの宣伝は、最初の1秒で飛ばされる</strong>ということです。そこで、作り方を逆にしました。</p>
+  <table>
+    <tr><th></th><th>前の動画</th><th>1,350回の動画</th></tr>
+    <tr><td>最初の一言</td><td>アプリの説明</td><td>「もしも重力が2倍になったら？」</td></tr>
+    <tr><td>中身</td><td>アプリの画面</td><td>3D でしか見せられない場面</td></tr>
+    <tr><td>ハッシュタグ</td><td>アプリ寄り</td><td>#雑学 #豆知識 #もしも</td></tr>
+    <tr><td>アプリの紹介</td><td>最初から</td><td>最後に少しだけ</td></tr>
+  </table>
+  <p>雑学の動画として最後まで見てもらい、最後に「え、スクワットの時間！？」とアプリにつなげる形です。</p>
+
+  <h2>コツ1：テーマは「実写では撮れないもの」から選ぶ</h2>
+  <p>テーマは AI にいくつか出してもらい、私が選びました。基準は1つ、<strong>実写では撮れないもの</strong>です。頼み方は、これだけです。</p>
+  <div class="box">
+    <p>「面白いか、みんなが見て消さない雑学の動画を考えて。『もし〇〇になったら？』みたいな、AI でしか作れない内容から入って、最後にスクワットのアプリにつなげたい。3つ出して。」</p>
+  </div>
+  <p>こうして出てきたのが、「もしも重力が2倍になったら？」や「もし人間がチーターの脚になったら？」でした。</p>
+
+  <h2>コツ2：全部を描く前に「試しの1枚」を見る</h2>
+  <p>3D の動画は、全部の場面を描くと数時間かかります。いきなり全部を作ると、失敗したときにその時間が無駄になります。そこで、<strong>1場面につき1枚だけ</strong>先に描いてもらい、見て直してもらいました。</p>
+  <img src="/img/col-3d-sky.webp" alt="空の明るさを0.3から0.05に下げる前と後の、チーターの脚で走る3Dキャラクター" width="1280" height="671" loading="lazy" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+  <p>たとえば、空を本物っぽくする設定を入れたら、画面が真っ白になりました。AI は画像を見て、すぐに「明るさを 0.3 から 0.05 に下げます」と直してくれました。私が言ったのは「なんか明るすぎない？」だけです。</p>
+
+  <h2>コツ3：AI が出した数字は必ず確かめる</h2>
+  <p>最初の版には「椅子から立つだけで、120kg を持ち上げるのと同じ」と書いてありました。なんとなく引っかかって「これって 60kg じゃない？」と聞くと、AI も計算を見直しました。体重 60kg の人なら、正しくは<strong>「60kg を背負って立つのと同じ」</strong>でした。</p>
+  <img src="/img/col-3d-number.webp" alt="「120kgを持ち上げる」を「60kgを背負って立つ」に直した説明の図" width="1280" height="671" loading="lazy" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+  <p>雑学の動画は、数字が間違っていると一気に信用を失います。それからは、作る前に出典を確かめてもらい、画面の下に小さく「※動物園のチーターが時速98kmを記録」のような注を入れています。</p>
+
+  <h2>寝ているあいだに、動画ができていた</h2>
+  <p>描くのに数時間かかるので、夜に頼んで寝ました。朝起きると動画と表紙ができていて、作業用の画像（2.6GB）も片づいていました。描いているあいだだけ PC が眠らないようにして、終わったら元の設定に戻すところまで、AI がやってくれていました。</p>
+
+  <h2>見た目は「もう少しうまくできないかな」で変わった</h2>
+  <p>ほかの人の 3D 動画と比べると、最初のチーター動画は質感が物足りませんでした。そのまま伝えると、空が本物っぽくなり、走る場面にブレが入り、地面にムラが付きました。人も、見本の画像を見せてブロック型のキャラクターに変えてもらいました。</p>
+  <img src="/img/col-3d-character.webp" alt="人間の脚で走るキャラクターが、チーターの脚と耳としっぽの姿に変わる前と後" width="1280" height="671" loading="lazy" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <h2>まとめ：3D が分からなくても、できることは3つある</h2>
+  <ul>
+    <li><strong>選ぶ。</strong>「実写では撮れないもの」をテーマにする</li>
+    <li><strong>見る。</strong>試しの1枚を見て、気になるところを言う</li>
+    <li><strong>疑う。</strong>数字は「本当に？」と聞き直す</li>
+  </ul>
+  <p>専門用語は1つも知りません。それでも「見て、変だと思ったら言う」ことはできます。</p>
+
+  <h2>あわせて読みたい</h2>
+  <ul>
+    <li><a href="/column/overnight-3d-video/">寝る前にAIへ1通送ったら、1時間後に3D動画が完成していた。そのまま使える頼み方のひな形つき</a></li>
+    <li><a href="/column/how-to-ask-ai/">プログラミング未経験の私が、AI にアプリを作ってもらうときに気をつけている8つのこと</a></li>
+    <li><a href="/column/findable-by-search/">Wikipediaを作ろうとしてやめた話。アプリを検索で見つけてもらうためにやったこと</a></li>
+  </ul>
+
+  <p>この話は note にも書いています：<a href="https://note.com/dosquats/n/n08fb5137ca35" target="_blank" rel="noopener">Blender を一度も開かずに 3D 動画を作った。再生数が 100回台から 1,350回になった【非エンジニアの個人開発】</a></p>
+
+  <a class="cta" href="/ja/#beta">Do Squats のテストに参加する（無料）</a>
+  <p class="note" style="text-align:center">Android は Google Play、iPhone は TestFlight で入れられます。</p>
+</main>
+
+<footer>
+  <a href="/column/">コラム一覧</a><a href="/ja/">Do Squats トップ</a><a href="/privacy.html">プライバシーポリシー</a><a href="mailto:dosquats.support@gmail.com">お問い合わせ</a>
+  <p>© 2026 Do Squats</p>
+</footer>
+</body>
+</html>

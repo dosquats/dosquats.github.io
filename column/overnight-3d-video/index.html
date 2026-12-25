@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寝る前にAIへ1通送ったら、1時間後に3D動画が完成していた。そのまま使える頼み方のひな形つき｜Do Squats コラム</title>
+<meta name="description" content="夜中の0時27分に Claude Code へメッセージを1通送ったら、1時間後に32秒の 3D 動画が完成していました。実際に送った文章、AI が夜中に自分で直した3つの失敗、寝ているあいだに作業を任せるための頼み方のひな形を紹介します。">
+<meta property="og:title" content="寝る前にAIへ1通送ったら、1時間後に3D動画が完成していた。そのまま使える頼み方のひな形つき">
+<meta property="og:description" content="「面接中にスクワットする動画」を AI に任せて寝た話。寝る前の頼み方のひな形つき。">
+<meta property="og:image" content="https://dosquatsapp.com/img/column-overnight-3d-video.jpg">
+<meta property="og:url" content="https://dosquatsapp.com/column/overnight-3d-video/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dosquatsapp.com/column/overnight-3d-video/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/column.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "寝る前にAIへ1通送ったら、1時間後に3D動画が完成していた。そのまま使える頼み方のひな形つき",
+  "description": "「面接中にスクワットする動画」を AI に任せて寝た話。寝る前の頼み方のひな形つき。",
+  "image": ["https://dosquatsapp.com/img/column-overnight-3d-video.jpg"],
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "ja",
+  "keywords": ["Claude Code","AI","3D動画","Blender","頼み方","プロンプト","非エンジニア","個人開発"],
+  "about": [{"@type":"Thing","name":"AIへの頼み方"},{"@type":"Thing","name":"3D動画の制作"},{"@type":"Thing","name":"個人開発"}],
+  "author": { "@type": "Organization", "name": "Do Squats", "url": "https://dosquatsapp.com/ja/" },
+  "publisher": { "@type": "Organization", "name": "Do Squats", "logo": { "@type": "ImageObject", "url": "https://dosquatsapp.com/apple-touch-icon.png" } },
+  "mainEntityOfPage": "https://dosquatsapp.com/column/overnight-3d-video/",
+  "isPartOf": { "@type": "Blog", "name": "Do Squats コラム", "url": "https://dosquatsapp.com/column/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://dosquatsapp.com/ja/" },
+    { "@type": "ListItem", "position": 2, "name": "コラム", "item": "https://dosquatsapp.com/column/" },
+    { "@type": "ListItem", "position": 3, "name": "寝る前にAIへ1通送ったら、1時間後に3D動画が完成していた。そのまま使える頼み方のひな形つき", "item": "https://dosquatsapp.com/column/overnight-3d-video/" }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9225539458653135" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="wordmark" href="/ja/"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
+  <nav><a href="/column/">コラム</a><a href="/ja/#beta">テストに参加</a></nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/ja/">ホーム</a> › <a href="/column/">コラム</a></p>
+  <h1>寝る前にAIへ1通送ったら、1時間後に3D動画が完成していた。そのまま使える頼み方のひな形つき</h1>
+  <p class="meta"><span class="tag">開発記</span>2026年12月25日 · Do Squats 開発者</p>
+
+  <img src="/img/column-overnight-3d-video.jpg" alt="" width="1280" height="671" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <p class="lead">「寝ている間に、面接の話でスクワットをしなくてはいけない動画を作りたい」。AI（Claude Code）にそう送ったのが、夜中の<strong>0時27分</strong>。作業が終わったのは<strong>1時28分</strong>。約1時間で、32秒の 3D 動画が完成していました。</p>
+
+  <div class="box">
+    <p><strong>この記事でわかること</strong></p>
+    <ul>
+      <li>寝る前に AI へ送った文章の中身</li>
+      <li>AI が夜中に自分で見つけて直していた3つの失敗</li>
+      <li>朝、人が見ないと直らなかったこと</li>
+      <li>そのまま使える「寝る前の頼み方」のひな形</li>
+    </ul>
+  </div>
+
+  <p>私はプログラミング未経験の会社員で、AI と一緒にスクワットのアプリ「Do Squats」を作っています。3D ソフト（Blender）は操作していません。文章から動画を作る「動画生成 AI」も使っていません。人の体や質感には無料の 3D 素材を使い、部屋も動きも効果音も曲も、AI がコードを書いて作っています。</p>
+  <img src="/img/col-night-flow.webp" alt="面接中に通知が来て、役員が怒り、社長もスクワットをしていて、みんなで10回する動画の流れ" width="1280" height="671" loading="lazy" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <h2>寝る前に送ったのは「だれが・何が起きて・どこで笑わせたいか」</h2>
+  <p>書いたのは、次のようなことです。</p>
+  <ul>
+    <li>動画の最初に、目を奪われる場面を入れる</li>
+    <li>面接官は役員2名と社長。通知が来て、面接されている私がスクワットを始める</li>
+    <li>役員が「君、何をしているんだ！」と怒る。ところが隣の社長もスクワットをしている</li>
+    <li>最後は、みんなでスクワットをする</li>
+    <li>長さは前と同じくらい。PC は眠らないようにして、終わったら元に戻す</li>
+  </ul>
+  <p>専門用語は1つも入っていません。カメラの位置も、部屋の広さも、光の向きも、<strong>書いていないことは全部 AI が決めました</strong>。</p>
+
+  <h2>AI が夜中に自分で直していた3つの失敗</h2>
+  <p>1回でうまくいったわけではありません。AI は小さな試しの絵を描き、自分で見て、おかしい所を直していました。</p>
+  <h3>1. 主役が、いすに隠れて見えない</h3>
+  <p>後ろから映すと、スクワットで沈んだ体がいすの背もたれに隠れました。そこで、立ち上がった勢いでいすが横へすべっていく動きになりました。</p>
+  <h3>2. 怒っている役員が、手を振っているように見える</h3>
+  <p>片手を上げて怒らせたら、友だちにあいさつしているような絵に。直した後は、両手で机をバン！とたたいて書類が舞います。</p>
+  <h3>3. その書類で、役員が見えない</h3>
+  <p>舞い上がった書類が、今度は役員を隠しました。そこで、机をたたく瞬間だけを大きく映す場面が増えました。</p>
+  <img src="/img/col-night-fixes.webp" alt="いすが横へすべって主役が見えるようになった場面と、役員が両手で机をたたく場面" width="1280" height="671" loading="lazy" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+  <p>どれもプログラムの間違いではありません。<strong>動いてはいるけれど、見た人に伝わらない</strong>という失敗です。</p>
+
+  <h2>頼んでいないオチが付いていた</h2>
+  <p>私が頼んだのは「みんなでスクワットをする」まで。ところが動画には続きがありました。なぜか全社員がオフィスでスクワットをしていて、最後に社長が一言、「…採用。」。</p>
+  <img src="/img/col-night-ending.webp" alt="全社員がオフィスでスクワットをする場面と、「採用」の赤いハンコが押される場面" width="1280" height="671" loading="lazy" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+  <p>朝の報告には「オチとして私が足しました。合わなければ外します」と書いてありました。勝手に足したことを、隠さずに教えてくれるのは助かります。もちろん、残しました。</p>
+
+  <h2>朝、私が直してもらった4つのこと</h2>
+  <ul>
+    <li>最初のスクワットが短すぎるので、もう1回増やす</li>
+    <li>スマホに映る日付を、投稿する日に合わせる</li>
+    <li>社長のセリフの場面に、アプリのロゴとお知らせを入れる</li>
+    <li>「役員2名、即インストール」を、社長も入れて「役員3名」にする</li>
+  </ul>
+  <p>AI は32秒の動画を1時間で作れます。でも「ここは短い」「ここにロゴがほしい」は、見る人の気持ちになって人が言わないと直りません。</p>
+
+  <h2>そのまま使える「寝る前の頼み方」のひな形</h2>
+  <p>【 】の中を変えて使ってください。</p>
+  <div class="box">
+    <p>寝ている間に、【作りたいもの】を作ってください。</p>
+    <p>登場するもの：【だれ・何が出てくるか】<br>流れ：【最初に何が起きて、次にどうなって、最後にどう終わるか】<br>いちばん見せたい所：【笑わせたい・驚かせたい場面】<br>前回の反省：【前に直してもらったこと】<br>長さ・大きさ：【前と同じ、など】</p>
+    <p>途中で試しの絵を描いて、おかしい所は自分で直してください。<br>私が頼んでいないことを足したら、最後に教えてください。<br>PC がスリープしないようにして、終わったら元に戻してください。</p>
+  </div>
+  <p>大事なのは<strong>「前回の反省」を入れること</strong>です。1本目の失敗が、2本目、3本目の頼み方になります。</p>
+
+  <h2>まとめ：私の仕事は「監督」だった</h2>
+  <p>私がやったのは、話の流れを考える、寝る、朝に見て気になる所を言う、の3つだけです。プログラミングや 3D が分からなくても、「こんな場面があったら面白い」は考えられます。</p>
+
+  <h2>あわせて読みたい</h2>
+  <ul>
+    <li><a href="/column/3d-video-without-blender/">Blenderを一度も開かずに3D動画を作る方法。AI（Claude Code）に頼んで再生数が1,350回になるまで</a></li>
+    <li><a href="/column/overnight-with-claude-code/">「寝るから全部やっておいて」とClaude Codeに丸投げしたら、朝にはアプリの修正が配信まで終わっていた</a></li>
+    <li><a href="/column/how-to-ask-ai/">プログラミング未経験の私が、AI にアプリを作ってもらうときに気をつけている8つのこと</a></li>
+  </ul>
+
+  <p>この話は note にも書いています：<a href="https://note.com/dosquats/n/necb1d2953721" target="_blank" rel="noopener">寝る前にAIへ1通送ったら、1時間後に「面接中にスクワットする3D動画」が完成していた【非エンジニアの個人開発】</a></p>
+
+  <a class="cta" href="/ja/#beta">Do Squats のテストに参加する（無料）</a>
+  <p class="note" style="text-align:center">Android は Google Play、iPhone は TestFlight で入れられます。</p>
+</main>
+
+<footer>
+  <a href="/column/">コラム一覧</a><a href="/ja/">Do Squats トップ</a><a href="/privacy.html">プライバシーポリシー</a><a href="mailto:dosquats.support@gmail.com">お問い合わせ</a>
+  <p>© 2026 Do Squats</p>
+</footer>
+</body>
+</html>
