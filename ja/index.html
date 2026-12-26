@@ -41,7 +41,7 @@
   "operatingSystem": "Android, iOS",
   "applicationCategory": "HealthApplication",
   "description": "1日1回の抜き打ちスクワット。5分以内に10回、回数はスマホが数える。友だちとタイムを競う筋トレ習慣アプリ。",
-  "url": "https://dosquatsapp.com/ja/",
+  "url": "https://dosquatsapp.com/",
   "image": "https://dosquatsapp.com/img/og.png",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "inLanguage": ["en", "ja"],
@@ -258,6 +258,21 @@
     </div>
   </section>
 
+  <!-- ===== 使える国 ===== -->
+  <section id="countries" class="section region">
+    <h2><span data-l="en">Where you can use it.</span><span data-l="ja">使える国について。</span></h2>
+    <p><span data-l="en">At launch, Do Squats won't be available in the <strong>EU</strong>. The Android version also won't be available in the <strong>UK, Norway, Iceland or Liechtenstein</strong>, and the iPhone version won't be available in mainland China, Russia or Belarus.</span><span data-l="ja">正式に公開したあとも、<strong>EU の国</strong>では使えない予定です。Android 版は<strong>イギリス・ノルウェー・アイスランド・リヒテンシュタイン</strong>、iPhone 版は中国本土・ロシア・ベラルーシでも使えません。</span></p>
+    <form id="region-form" class="region-form" hidden>
+      <label for="region-country"><span data-l="en">Want it in your country?</span><span data-l="ja">あなたの国でも使いたいですか？</span></label>
+      <div class="region-row">
+        <select id="region-country"><option value="">— Country / 国 —</option></select>
+        <button type="submit" class="btn btn-orange">👍 +1</button>
+      </div>
+      <p id="region-msg" class="region-msg" role="status"></p>
+      <p class="fine"><span data-l="en">We only count votes by country and date. No name or email needed.</span><span data-l="ja">数えるのは国と日付ごとの数だけです。名前やメールは必要ありません。</span></p>
+    </form>
+  </section>
+
   <!-- ===== よくある質問 ===== -->
   <section id="faq" class="section faq-sec">
     <h2><span data-l="en">Questions</span><span data-l="ja">よくある質問</span></h2>
@@ -328,6 +343,7 @@
     }, 1000);
   }
 </script>
+<script src="/region.js"></script>
 <script src="/inapp.js"></script>
 </body>
 </html>
