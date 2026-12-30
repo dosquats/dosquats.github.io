@@ -113,9 +113,9 @@
   if (PLAY_URL || APPSTORE_URL) {
     var s = document.getElementById('stores');
     if (PLAY_URL) s.innerHTML += '<a class="btn primary" href="' + PLAY_URL + '">Google Play</a>';
-    if (APPSTORE_URL) s.innerHTML += '<a class="btn primary" href="' + APPSTORE_URL + '">App Store</a>';
+    if (APPSTORE_URL) s.innerHTML += '<a href="' + APPSTORE_URL + '" style="display:block;width:max-content;margin:14px auto"><img src="/img/appstore-' + lang + '.svg" alt="App Store" height="54" style="height:54px;width:auto;display:block"></a>';
     s.hidden = false;
-    document.getElementById('beta').hidden = true;
+    if (PLAY_URL) document.getElementById('beta').hidden = true; // Android は公開まで、テスト版の案内を残す
   }
 })();
 </script>
