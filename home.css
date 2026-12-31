@@ -37,8 +37,9 @@ html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3, html[lang="ja"] .why
 /* 押せる範囲は 48px 以上（見た目の文字の大きさは変えない） */
 .nav-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; padding: 0 10px; text-decoration: none; font-size: 15px; font-weight: 700; }
 .nav-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.nav-store { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; white-space: nowrap; }
-.nav-store:hover { background: #000; }
+/* 上のメニュー：App Store の公式バッジ（高さは決まりの最小 40px。色や形は変えない） */
+.nav-store { display: inline-flex; align-items: center; min-height: 48px; flex: none; }
+.nav-store img { height: 40px; width: auto; display: block; }
 .lang-switch { display: flex; gap: 2px; }
 .lang-switch button {
   border: 2px solid transparent; background: transparent; color: var(--ink); cursor: pointer;
@@ -224,7 +225,7 @@ h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.45; font-weight: 800; }
   /* スマホ：App Store のボタンだけ残し、言語は「切り替える先」だけ出す */
   .nav { gap: 4px; }
   .nav-links { display: none; } /* コラムは下のメニューにもある */
-  .nav-store { margin-left: auto; padding: 0 12px; font-size: 13px; }
+  .nav-store { margin-left: auto; }
   html[lang="en"] [data-set-lang="en"], html[lang="ja"] [data-set-lang="ja"] { display: none; }
   .lf-shots { height: 330px; padding: 22px 22px 0; }
   .tl-shot { height: 300px; }
