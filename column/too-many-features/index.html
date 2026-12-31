@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アプリの機能を増やしすぎない方法。AI で作った機能を消してわかった3つの基準｜DO SQUATS コラム</title>
+<meta name="description" content="AI に頼むと機能はすぐ増えます。自撮り、既読、コメント、課金など、個人開発アプリで「いらない」と決めた6つの機能とその理由、入れるかやめるかを決める3つの基準、機能を減らすための AI への聞き方を紹介します。">
+<meta property="og:title" content="アプリの機能を増やしすぎない方法。AI で作った機能を消してわかった3つの基準">
+<meta property="og:description" content="自撮り・既読・コメント・課金。「いらない」と決めた6つの機能と理由、入れるかやめるかを決める3つの基準。">
+<meta property="og:image" content="https://dosquatsapp.com/img/column-too-many-features.jpg">
+<meta property="og:url" content="https://dosquatsapp.com/column/too-many-features/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dosquatsapp.com/column/too-many-features/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/column.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "アプリの機能を増やしすぎない方法。AI で作った機能を消してわかった3つの基準",
+  "description": "AI に頼むと機能はすぐ増えます。自撮り、既読、コメント、課金など、個人開発アプリで「いらない」と決めた6つの機能とその理由、入れるかやめるかを決める3つの基準、機能を減らすための AI への聞き方を紹介します。",
+  "image": [
+    "https://dosquatsapp.com/img/column-too-many-features.jpg"
+  ],
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "ja",
+  "keywords": [
+    "アプリ 機能 増やしすぎ",
+    "MVP",
+    "個人開発",
+    "Claude Code",
+    "機能 削る",
+    "非エンジニア"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "DO SQUATS",
+    "url": "https://dosquatsapp.com/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DO SQUATS",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dosquatsapp.com/apple-touch-icon.png"
+    }
+  },
+  "mainEntityOfPage": "https://dosquatsapp.com/column/too-many-features/",
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Do Squats コラム",
+    "url": "https://dosquatsapp.com/column/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://dosquatsapp.com/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://dosquatsapp.com/column/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "アプリの機能を増やしすぎない方法。AI で作った機能を消してわかった3つの基準",
+      "item": "https://dosquatsapp.com/column/too-many-features/"
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9225539458653135" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="wordmark" href="/ja/"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
+  <nav><a href="/column/">コラム</a><a href="/ja/#beta">アプリを入れる</a></nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/ja/">ホーム</a> › <a href="/column/">コラム</a></p>
+  <h1>アプリの機能を増やしすぎない方法。AI で作った機能を消してわかった3つの基準</h1>
+  <p class="meta"><span class="tag">開発記</span>2027年1月1日 · DO SQUATS 開発者</p>
+
+  <img src="/img/column-too-many-features.jpg" alt="" width="1280" height="670" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <p class="lead">AI に頼めば、機能はすぐに増えます。だから必要になるのは、作る力よりも<strong>やめる基準</strong>です。私は「毎日うれしいか」「大事な機能をじゃましないか」「1文で説明できるか」の3つで決めています。</p>
+
+  <div class="box">
+    <p><strong>この記事でわかること</strong></p>
+    <ul>
+    <li>入れるか、やめるかを決める3つの基準</li>
+    <li>実際に「いらない」と決めた6つの機能と理由</li>
+    <li>「今はやらない」と決めるときのコツ</li>
+    <li>機能を減らすための AI への聞き方5つ</li>
+  </ul>
+  </div>
+
+  <p>DO SQUATS は、1日1回いきなり届く通知で、5分以内にスクワットを10回するアプリです。プログラミング未経験の会社員が、AI（Claude Code）と一緒に作っています。</p>
+
+  <h2>AI がいると、考える前にできてしまう</h2>
+
+  <p>作り始めて4日目の夜、クリアの通知・称号・倍返し券・グループ爆弾の4つが、1回の変更でまとめてできました。その前の変更から、14分後のことです。</p>
+  <p>時間もお金もかかるなら、「本当に必要か」を先に考えます。AI で早く作れるようになると、その考える時間がなくなります。</p>
+
+  <h2>入れるか、やめるかを決める3つの基準</h2>
+
+  <img src="/img/col-feature-rules.webp" alt="入れるかやめるかを決める3つの基準。自分が毎日使うときうれしいか、いちばん大事な機能をじゃましないか、友だちに1文で説明できるか" width="1280" height="600" loading="lazy" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <p>1つでも「うーん」となったら、いったんやめます。必要になったら、そのとき作れるからです。</p>
+
+  <h2>「いらない」と決めた6つの機能</h2>
+
+  <table>
+    <tr><th>クリア後の自撮り</th><td>息が切れた顔を毎日撮りたいとは、自分でも思えなかった</td></tr>
+    <tr><th>トークの既読</th><td>「読んだのに返事がない」と気にする人を作りたくなかった</td></tr>
+    <tr><th>週のまとめ通知</th><td>通知が増えると、いちばん大事な1日1回がうもれる</td></tr>
+    <tr><th>コメント</th><td>グループのトークと役割が重なっていた（作ってから消した）</td></tr>
+    <tr><th>倍返し券</th><td>おもしろいけれど、説明が長くなる（作ってから消した）</td></tr>
+    <tr><th>課金</th><td>値段・返金・住所の表示など、考えることが一気に増える</td></tr>
+  </table>
+
+  <p>上の3つは「毎日うれしいか」と「じゃましないか」、下の3つは「重なり」と「説明の長さ」で決めました。むずかしい分析はしていません。<strong>自分が使う場面を思いうかべる</strong>だけです。</p>
+
+  <h2>作ったものを消すのは、もったいない？</h2>
+
+  <p>倍返し券は、作った3日後に消しました。何週間もかけて作っていたら、消せなかったかもしれません。<strong>早く作れることの良さは、早く消せること</strong>でもありました。</p>
+
+  <h2>迷ったら「やらない」ではなく「今はやらない」</h2>
+
+  <p>いちばん迷ったのは課金です。「買えるようにしておきたい」と送った13分後に、「いったんやめようかな」と送っていました。</p>
+  <p>「ずっとやらない」と決めるのは重くても、「今はやらない」なら決められます。理由も一緒に残しておくと、同じことで何度も迷わなくなります。</p>
+
+  <h2>機能を減らすための、AI への聞き方5つ</h2>
+
+  <table>
+    <tr><th>案だけもらう</th><td>改善できるところを教えて。まだ勝手に作らないでね</td></tr>
+    <tr><th>重なりを探す</th><td>今の機能で、役割が重なっているものはある？</td></tr>
+    <tr><th>減らす案を聞く</th><td>機能を3つ減らすなら、どれ？理由も教えて</td></tr>
+    <tr><th>使われ方を見る</th><td>どの機能が何回使われているか、わかるようにして</td></tr>
+    <tr><th>記録に残す</th><td>これは今はやらない。あとで見返せるように、理由と一緒に書いておいて</td></tr>
+  </table>
+
+  <h2>まとめ</h2>
+
+  <ul>
+    <li>AI は止まらない。どこで止まるかを決めるのは人の仕事</li>
+    <li>基準は「うれしいか」「じゃましないか」「1文で言えるか」の3つで足りる</li>
+    <li>早く作れるなら、早く消してもいい</li>
+  </ul>
+
+  <h2>あわせて読みたい</h2>
+  <ul>
+    <li><a href="/column/how-to-ask-ai/">プログラミング未経験の私が、AI にアプリを作ってもらうときに気をつけている8つのこと</a></li>
+    <li><a href="/column/450-messages-to-ai/">AIへの頼み方は短くていい。アプリ審査までに送った450通を数えてわかったこと</a></li>
+    <li><a href="/column/10-squats-a-day/">毎日27回のスクワットが続かなかった私が、1日10回なら続いている理由</a></li>
+  </ul>
+
+  <p>そのときの気持ちや、くわしいやりとりは note に書いています：<a href="https://note.com/dosquats/n/na44a7255d132" target="_blank" rel="noopener">AIは何でも作ってくれる。だから私の仕事は「それ、いらない」と言うことだった</a></p>
+
+  <a class="cta" href="https://apps.apple.com/jp/app/id6846595337" target="_blank" rel="noopener">DO SQUATS を App Store で入れる（無料）</a>
+  <p class="note" style="text-align:center">iPhone 版を公開中です。Android は Google Play で<a href="/ja/#beta">テスト版を公開中</a>です。</p>
+</main>
+
+<footer>
+  <a href="/column/">コラム一覧</a><a href="/ja/">DO SQUATS トップ</a><a href="/privacy.html">プライバシーポリシー</a><a href="mailto:dosquats.support@gmail.com">お問い合わせ</a>
+  <p>© 2026 Do Squats</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アプリの利用者数が合わないときに確認する5つ。72人が24人になった実例｜DO SQUATS コラム</title>
+<meta name="description" content="「利用者72人」のはずが、数え直すと24人。テスト用アカウント、入れ直し、日本時間と世界標準時のずれ、公開日の決め方。個人開発アプリの人数を正しく数えるための確認5つと、AI への聞き方を紹介します。">
+<meta property="og:title" content="アプリの利用者数が合わないときに確認する5つ。72人が24人になった実例">
+<meta property="og:description" content="テスト用・入れ直し・時差・公開日。人数がふくらむ理由と、AI に集計を頼むときの聞き方5つ。">
+<meta property="og:image" content="https://dosquatsapp.com/img/column-count-app-users.jpg">
+<meta property="og:url" content="https://dosquatsapp.com/column/count-app-users/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dosquatsapp.com/column/count-app-users/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/column.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "アプリの利用者数が合わないときに確認する5つ。72人が24人になった実例",
+  "description": "「利用者72人」のはずが、数え直すと24人。テスト用アカウント、入れ直し、日本時間と世界標準時のずれ、公開日の決め方。個人開発アプリの人数を正しく数えるための確認5つと、AI への聞き方を紹介します。",
+  "image": [
+    "https://dosquatsapp.com/img/column-count-app-users.jpg"
+  ],
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "ja",
+  "keywords": [
+    "アプリ 利用者数 数え方",
+    "DAU",
+    "タイムゾーン 集計 ずれ",
+    "重複アカウント",
+    "個人開発",
+    "AI 集計"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "DO SQUATS",
+    "url": "https://dosquatsapp.com/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DO SQUATS",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dosquatsapp.com/apple-touch-icon.png"
+    }
+  },
+  "mainEntityOfPage": "https://dosquatsapp.com/column/count-app-users/",
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Do Squats コラム",
+    "url": "https://dosquatsapp.com/column/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://dosquatsapp.com/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://dosquatsapp.com/column/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "アプリの利用者数が合わないときに確認する5つ。72人が24人になった実例",
+      "item": "https://dosquatsapp.com/column/count-app-users/"
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9225539458653135" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="wordmark" href="/ja/"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
+  <nav><a href="/column/">コラム</a><a href="/ja/#beta">アプリを入れる</a></nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/ja/">ホーム</a> › <a href="/column/">コラム</a></p>
+  <h1>アプリの利用者数が合わないときに確認する5つ。72人が24人になった実例</h1>
+  <p class="meta"><span class="tag">開発記</span>2027年1月1日 · DO SQUATS 開発者</p>
+
+  <img src="/img/column-count-app-users.jpg" alt="" width="1280" height="670" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <p class="lead">個人開発のアプリで「利用者は72人」と出た数字を確かめたら、公開後に入れてくれた人は<strong>24人</strong>でした。計算はまちがっていません。ちがっていたのは<strong>「だれを数えるか」</strong>です。</p>
+
+  <div class="box">
+    <p><strong>この記事でわかること</strong></p>
+    <ul>
+    <li>人数が実際より多く見える、よくある理由</li>
+    <li>日付が1日ずれるときに見る場所</li>
+    <li>「その日に開いた人」を正しく残す方法</li>
+    <li>AI に集計を頼むときの聞き方5つ</li>
+  </ul>
+  </div>
+
+  <p>DO SQUATS は、1日1回いきなり届く通知で、5分以内にスクワットを10回するアプリです。プログラミング未経験の会社員が、AI（Claude Code）と一緒に作っています。</p>
+
+  <h2>72人の中身を分けてみた</h2>
+
+  <img src="/img/col-72-to-24.webp" alt="全部のアカウント72、12月26日からの登録31、App Store 公開後24を並べた棒グラフ" width="1280" height="600" loading="lazy" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <p>2027年1月1日の朝の数です。同じ日の同じアプリでも、<strong>数え始める日をどこにするか</strong>で3倍ちがいました。</p>
+
+  <h2>確認1：自分とテスト用のアカウントが入っていないか</h2>
+
+  <p>公開前のアカウントには、テストを手伝ってくれた人や、動きを確かめるために私が作ったものが入っています。開発中は何度も登録し直すので、思ったより増えます。</p>
+  <p>運営用のアカウントには印を付けて、集計から外せるようにしておくと、あとで困りません。</p>
+
+  <h2>確認2：入れ直した人を、2人と数えていないか</h2>
+
+  <p>メールアドレスなしで始められるアプリは、入れ直すと新しいアカウントになることがあります。私のアプリでも、名前のないアカウントが31個ありました。</p>
+  <p>この形では「アカウントの数」は正しく出せても、「人の数」は言い切れません。<strong>「72人」ではなく「72アカウント」と呼ぶ</strong>だけで、かんちがいが減ります。</p>
+
+  <h2>確認3：日付の区切りが、日本時間になっているか</h2>
+
+  <p>運営用の表で、1月1日の朝の人数に「12/31」と付いていました。人数は日本時間で数えていたのに、<strong>日付の表示だけが世界標準時</strong>だったからです。</p>
+  <p>日本は世界標準時より9時間進んでいます。日本の0時から朝9時までは、世界標準時ではまだ前の日です。<strong>朝に見ると1日ずれている</strong>ときは、ここを疑ってください。集計と表示の両方を確かめるのがコツです。</p>
+
+  <h2>確認4：過去の人数が、あとから減っていかないか</h2>
+
+  <p>「最後に開いた日時」だけを1人に1つ残していると、昨日も今日も開いた人は、今日の数にだけ入ります。昨日の人数は、あとから見るほど少なくなります。</p>
+  <p>「1人につき、1日1行」で開いた日を残せば、過去の数は動きません。新しい記録を残すときは、プライバシーポリシーの書き直しが必要かどうかも一緒に確認します。</p>
+
+  <h2>確認5：「公開後」が、いつからなのか</h2>
+
+  <p>私の集計は、公開を見こして決めた12月26日から数えていました。本当に公開されたのは12月30日の夕方です。その間に登録した7人を外して、24人になりました。</p>
+  <p>予定で入れた日付は、あとから直すのを忘れます。公開された日に、ひとつ見直しておくと安心です。</p>
+
+  <h2>AI に集計を頼むときの聞き方5つ</h2>
+
+  <table>
+    <tr><th>数え方</th><td>この「利用者」は、だれを入れて、だれを外した数？1文で書いて</td></tr>
+    <tr><th>テスト用</th><td>私とテスト用のアカウントは入っている？外した数も教えて</td></tr>
+    <tr><th>重複</th><td>同じ人が2回数えられるのは、どんなとき？</td></tr>
+    <tr><th>日付</th><td>1日の区切りは日本時間の0時？表示の日付も同じ？</td></tr>
+    <tr><th>あとからの変化</th><td>昨日の人数は、明日見ても同じ？変わるなら、なぜ？</td></tr>
+  </table>
+
+  <h2>まとめ</h2>
+
+  <ul>
+    <li>人数がふくらむ原因は、計算よりも「だれを、いつから数えるか」にある</li>
+    <li>朝に日付がずれていたら、世界標準時の表示を疑う</li>
+    <li>小さくても意味のわかる数字のほうが、次にやることを決められる</li>
+  </ul>
+
+  <p>24人のうち、スクワットを1回でも終えた人は8人でした。72人のままなら、「残りの16人に、最初の1回をどう楽しんでもらうか」という問いには、たどり着けなかったと思います。</p>
+
+  <h2>あわせて読みたい</h2>
+  <ul>
+    <li><a href="/column/450-messages-to-ai/">AIへの頼み方は短くていい。アプリ審査までに送った450通を数えてわかったこと</a></li>
+    <li><a href="/column/before-going-viral/">SNS で動画が伸びる前に、個人開発アプリで確認しておきたい4つのこと</a></li>
+    <li><a href="/column/how-to-ask-ai/">プログラミング未経験の私が、AI にアプリを作ってもらうときに気をつけている8つのこと</a></li>
+  </ul>
+
+  <p>そのときの気持ちや、くわしいやりとりは note に書いています：<a href="https://note.com/dosquats/n/nc6d6aae3f423" target="_blank" rel="noopener">「利用者72人」だと思っていたアプリ、AIに4つ質問したら24人だった</a></p>
+
+  <a class="cta" href="https://apps.apple.com/jp/app/id6846595337" target="_blank" rel="noopener">DO SQUATS を App Store で入れる（無料）</a>
+  <p class="note" style="text-align:center">iPhone 版を公開中です。Android は Google Play で<a href="/ja/#beta">テスト版を公開中</a>です。</p>
+</main>
+
+<footer>
+  <a href="/column/">コラム一覧</a><a href="/ja/">DO SQUATS トップ</a><a href="/privacy.html">プライバシーポリシー</a><a href="mailto:dosquats.support@gmail.com">お問い合わせ</a>
+  <p>© 2026 Do Squats</p>
+</footer>
+</body>
+</html>

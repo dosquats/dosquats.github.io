@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プッシュ通知が101人目から全員に届かなくなる？「1回100件まで」の決まりと直し方【Expo】｜DO SQUATS コラム</title>
+<meta name="description" content="Expo のプッシュ通知は、1回に送れるのが100件まで。まとめて送る作りだと、101人になったとたんに全員へ届かなくなるおそれがあります。公開前に気づけた聞き方と、分けて送る直し方、1,200人分のテストを紹介します。">
+<meta property="og:title" content="プッシュ通知が101人目から全員に届かなくなる？「1回100件まで」の決まりと直し方【Expo】">
+<meta property="og:description" content="100人までは普通に届くから、気づけない。1回100件までの決まりと、分けて送る直し方、公開前に見つけた聞き方。">
+<meta property="og:image" content="https://dosquatsapp.com/img/column-push-notification-100-limit.jpg">
+<meta property="og:url" content="https://dosquatsapp.com/column/push-notification-100-limit/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dosquatsapp.com/column/push-notification-100-limit/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/column.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "プッシュ通知が101人目から全員に届かなくなる？「1回100件まで」の決まりと直し方【Expo】",
+  "description": "Expo のプッシュ通知は、1回に送れるのが100件まで。まとめて送る作りだと、101人になったとたんに全員へ届かなくなるおそれがあります。公開前に気づけた聞き方と、分けて送る直し方、1,200人分のテストを紹介します。",
+  "image": [
+    "https://dosquatsapp.com/img/column-push-notification-100-limit.jpg"
+  ],
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "ja",
+  "keywords": [
+    "Expo プッシュ通知 100件",
+    "プッシュ通知 届かない",
+    "通知 分割 送信",
+    "Claude Code",
+    "個人開発",
+    "スケール"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "DO SQUATS",
+    "url": "https://dosquatsapp.com/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DO SQUATS",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dosquatsapp.com/apple-touch-icon.png"
+    }
+  },
+  "mainEntityOfPage": "https://dosquatsapp.com/column/push-notification-100-limit/",
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Do Squats コラム",
+    "url": "https://dosquatsapp.com/column/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://dosquatsapp.com/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://dosquatsapp.com/column/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "プッシュ通知が101人目から全員に届かなくなる？「1回100件まで」の決まりと直し方【Expo】",
+      "item": "https://dosquatsapp.com/column/push-notification-100-limit/"
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9225539458653135" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="wordmark" href="/ja/"><span class="w-do">DO</span><span class="w-sq">SQUATS</span></a>
+  <nav><a href="/column/">コラム</a><a href="/ja/#beta">アプリを入れる</a></nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/ja/">ホーム</a> › <a href="/column/">コラム</a></p>
+  <h1>プッシュ通知が101人目から全員に届かなくなる？「1回100件まで」の決まりと直し方【Expo】</h1>
+  <p class="meta"><span class="tag">開発記</span>2027年1月1日 · DO SQUATS 開発者</p>
+
+  <img src="/img/column-push-notification-100-limit.jpg" alt="" width="1280" height="670" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <p class="lead">Expo のプッシュ通知は、<strong>1回に送れるのが100件まで</strong>です。全員分を1回で送る作りだと、101人になったとたん、1人ではなく<strong>101人全員に届かなくなる</strong>おそれがあります。私のアプリにも、この作りが残っていました。</p>
+
+  <div class="box">
+    <p><strong>この記事でわかること</strong></p>
+    <ul>
+    <li>100人までは気づけない理由</li>
+    <li>100件ずつ、早く確実に送る直し方</li>
+    <li>人を集めずに1,200人分を試す方法</li>
+    <li>公開前に弱いところを見つける聞き方5つ</li>
+  </ul>
+  </div>
+
+  <p>DO SQUATS は、1日1回いきなり届く通知で、5分以内にスクワットを10回するアプリです。プログラミング未経験の会社員が、AI（Claude Code）と一緒に作っています。</p>
+
+  <h2>なぜ101人目から、全員に届かなくなるのか</h2>
+
+  <img src="/img/col-push-100.webp" alt="101人分を1回で送るとまとめて断られ0人、100件ずつに分けると101人に送れることを示す図" width="1280" height="720" loading="lazy" style="width:100%;height:auto;border-radius:14px;margin:0 0 24px">
+
+  <p>決まりより多く送ると、多い分だけが外れるのではなく、<strong>その1回がまるごと断られます</strong>。しかも100人までは普通に届くので、自分のスマホで試しているだけでは気づけません。</p>
+  <p>私のアプリには、おもな通知が2つあります。1日1回の「スクワットの時間！」は分けて送っていたのに、まだの人に送る「あと2分！」だけが、1回で送る作りでした。<strong>片方だけ守っている</strong>のが、見落としやすいところです。</p>
+
+  <h2>見つけたきっかけは、ふわっとした質問</h2>
+
+  <p>エラーは1件も出ていませんでした。AI（Claude Code）に「ほかに容量周りやアプリの作成周りで不安な部分はありますか？」と聞いて、初めて出てきた答えです。</p>
+  <p>その少し前に「1万人をめざしている」と伝えていたのも、よかったと思います。目標の人数がわかると、AI は「今動くか」だけでなく「その人数で動くか」も見てくれます。</p>
+
+  <h2>直し方：100件ずつ、続けて送る</h2>
+
+  <ul>
+    <li>送る相手を100件ずつに分ける</li>
+    <li>最初の500人には、すぐ送る</li>
+    <li>残りも、1秒に500人ずつ続けて送る</li>
+    <li>混雑で断られたら、数秒あけて自動で送り直す</li>
+  </ul>
+
+  <p>この形なら、計算では1万人でも約20秒で送り終わります。</p>
+  <p>AI の最初の案には「グループごとに時刻を少しずつずらす」もありました。でも、友だちと同じ瞬間に鳴ることが、このアプリの面白さです。「最初の通知が遅れるのが一番困る」と伝えて、今の形になりました。<strong>何が遅れたら困るかを決めるのは、作る人の仕事</strong>です。</p>
+
+  <h2>1,200人を集めずに試す方法</h2>
+
+  <p>パソコンの中に仮の1,200人を作り、全員に1回ずつ送られるかを数えてもらいました。本物のスマホには1件も届きません。</p>
+  <p>わざと「混雑しています」と断られる状況も作って、送り直すか、同じ人に2回送らないかも確かめています。見つけてから直して本番に入れるまで、20分ほどでした。</p>
+
+  <h2>直したあとは、表にして確認する</h2>
+
+  <p>「通知がどう動くのか、表で教えて」と頼むと、もう1つ見つかりました。送り直しで遅れて届いた人は、その分だけ制限時間が短くなっていたのです。その人に送った時刻から数えるように直しました。</p>
+  <p>コードが読めなくても、<strong>表なら自分の思い込みとのズレに気づけます</strong>。</p>
+
+  <h2>公開前に使える聞き方5つ</h2>
+
+  <table>
+    <tr><th>弱いところ</th><td>今は問題なく動いている。ほかに不安な部分はある？</td></tr>
+    <tr><th>人数</th><td>100人、1,000人、1万人になったとき、最初に止まるのはどこ？</td></tr>
+    <tr><th>決まり</th><td>使っているサービスの「1回に何件」「1秒に何件」を公式のページで調べて、全部の送り方が守れているか確認して</td></tr>
+    <tr><th>ゆずれないこと</th><td>〇〇が遅れるのが一番困る。そこは変えずに直す方法はある？</td></tr>
+    <tr><th>確認</th><td>使う人のタイプごとに、どう動くのかを表で教えて</td></tr>
+  </table>
+
+  <h2>まとめ</h2>
+
+  <ul>
+    <li>Expo のプッシュ通知は、1回100件まで。全部の送り方で守れているかを見る</li>
+    <li>100人までは正常に見えるので、公開前に聞いておく</li>
+    <li>確かめられたのは仮の1,200人まで。1万人の本番は、まだこれから</li>
+  </ul>
+
+  <h2>あわせて読みたい</h2>
+  <ul>
+    <li><a href="/column/before-going-viral/">SNS で動画が伸びる前に、個人開発アプリで確認しておきたい4つのこと</a></li>
+    <li><a href="/column/ai-build-check/">AIのビルド失敗を繰り返さない方法。非エンジニアがClaude Codeに作らせた「ビルド前チェック」【iPhone・Android】</a></li>
+    <li><a href="/column/overnight-with-claude-code/">「寝るから全部やっておいて」とClaude Codeに丸投げしたら、朝にはアプリの修正が配信まで終わっていた</a></li>
+  </ul>
+
+  <p>そのときの気持ちや、くわしいやりとりは note に書いています：<a href="https://note.com/dosquats/n/n61fbf88f4630" target="_blank" rel="noopener">「ほかに不安な部分はありますか？」とAIに聞いたら、100人を超えると通知が1件も届かない作りが見つかった</a></p>
+
+  <a class="cta" href="https://apps.apple.com/jp/app/id6846595337" target="_blank" rel="noopener">DO SQUATS を App Store で入れる（無料）</a>
+  <p class="note" style="text-align:center">iPhone 版を公開中です。Android は Google Play で<a href="/ja/#beta">テスト版を公開中</a>です。</p>
+</main>
+
+<footer>
+  <a href="/column/">コラム一覧</a><a href="/ja/">DO SQUATS トップ</a><a href="/privacy.html">プライバシーポリシー</a><a href="mailto:dosquats.support@gmail.com">お問い合わせ</a>
+  <p>© 2026 Do Squats</p>
+</footer>
+</body>
+</html>
