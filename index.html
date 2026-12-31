@@ -72,7 +72,11 @@
     var saved = null;
     try { saved = localStorage.getItem('lang'); } catch (e) {}
     var want = q || saved || ((navigator.language || '').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
-    if (PAGE_LANG === 'en' && want === 'ja' && !q) { location.replace('/ja/' + location.hash); return; }
+    if (PAGE_LANG === 'en' && want === 'ja' && !q) {
+      window.__leaving = 1; // count.js：移る前のページでは数えない。来た元だけ引きつぐ
+      var r = new URLSearchParams(location.search).get('utm_source') || document.referrer.split('/')[2] || '';
+      location.replace('/ja/' + (r && r !== location.hostname ? '?r=' + encodeURIComponent(r) : '') + location.hash); return;
+    }
     if (PAGE_LANG === 'ja' && (q === 'en')) { location.replace('/' + location.hash); return; }
     document.documentElement.lang = PAGE_LANG;
   })();
@@ -349,5 +353,6 @@
 </script>
 <script src="/region.js"></script>
 <script src="/inapp.js"></script>
+<script src="/count.js" defer></script>
 </body>
 </html>
