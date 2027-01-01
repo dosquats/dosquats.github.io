@@ -31,6 +31,13 @@
   .box a { color: var(--o2); }
   .hint { color: var(--sub); font-size: 13px; margin-top: 12px; }
   .err { color: #f87171; }
+  [hidden] { display: none !important; }
+  .pick { margin: 20px 0 0; font-size: 15px; font-weight: 700; }
+  .pick + .btn { margin-top: 6px; }
+  .second { background: transparent; color: var(--o2); border: 2px solid var(--o); padding: 13px; }
+  .fail { margin: 16px 0 0; padding: 14px; border: 2px solid var(--o); border-radius: 14px; background: rgba(255,122,26,.12); }
+  .fail b { display: block; margin-bottom: 4px; }
+  .st details > p { margin-top: 12px !important; }
   [data-l] { display: none; }
   html[lang="ja"] [data-l="ja"], html[lang="en"] [data-l="en"] { display: revert; }
 /* iPhone と Android の両方を出す。開いた端末のほうを上にする（html の data-os：android / ios / pc） */
@@ -66,14 +73,22 @@ html[data-os="android"] .st-android { order: -1; }
   </div>
   <p class="err" id="bad" hidden><span data-l="ja">招待コードが見つかりません。招待してくれた人に、もう一度送ってもらってください。</span><span data-l="en">No invite code found. Ask your friend to send the invite again.</span></p>
 
-  <a class="btn primary" id="open" href="#"><span data-l="ja">アプリで開いて参加する</span><span data-l="en">Open the app and join</span></a>
-  <p class="hint">
-    <span data-l="ja">開かないときは、アプリの「招待コードで入る」に上のコードを入れてください。LINE の中で開いている場合は、右上の「︙」→「ブラウザで開く」でも開けます。</span>
-    <span data-l="en">If it doesn't open, enter the code above in the app under “Join with invite code”. In LINE or Instagram, try “Open in browser” first.</span>
-  </p>
+  <div id="actions">
+    <p class="pick"><span data-l="ja">アプリを入れた人</span><span data-l="en">Already have the app?</span></p>
+    <a class="btn primary" id="open" href="#"><span data-l="ja">開いて参加する</span><span data-l="en">Open and join</span></a>
+    <p class="hint" style="margin-bottom:0"><span data-l="ja">確認が出たら「開く」を押してください。</span><span data-l="en">If your phone asks, tap “Open”.</span></p>
+    <p class="pick"><span data-l="ja">まだの人</span><span data-l="en">New here?</span></p>
+    <a class="btn second" id="get" href="#how"><span data-l="ja">アプリを入れる（無料）</span><span data-l="en">Get the app (free)</span></a>
+    <p class="hint"><span data-l="ja">入れたら、このページに戻って「開いて参加する」を押すだけです。</span><span data-l="en">Once it's installed, come back here and tap “Open and join”.</span></p>
+  </div>
 
   <div class="box" id="install">
-    <h2><span data-l="ja">まだアプリを入れていない人</span><span data-l="en">Don't have the app yet?</span></h2>
+    <div class="fail" id="fail" role="status" style="margin:0 0 16px" hidden>
+      <b><span data-l="ja">アプリが開かなかったときは</span><span data-l="en">Didn't the app open?</span></b>
+      <span data-l="ja">まだの人は、下から入れてください。<br>もう入れた人は、アプリの「招待コードで入る」に <strong class="c"></strong> を入れると参加できます。</span>
+      <span data-l="en">If you don't have it yet, install it below.<br>If you do, enter <strong class="c"></strong> in the app under “Join with invite code”.</span>
+    </div>
+    <h2 id="how"><span data-l="ja">まだアプリを入れていない人</span><span data-l="en">Don't have the app yet?</span></h2>
     <div id="stores" hidden></div>
     <div id="beta">
       <section class="st st-ios">
@@ -94,7 +109,7 @@ html[data-os="android"] .st-android { order: -1; }
           </ol>
         </details>
       </section>
-      <p class="hint" style="margin:0"><span data-l="ja">入れたら、このページに戻って「アプリで開いて参加する」を押すか、コードを入力してください。</span><span data-l="en">Once it's installed, come back here and tap “Open the app and join”, or enter the code.</span></p>
+      <p class="hint" style="margin:0"><span data-l="ja">入れたら、このページに戻って「開いて参加する」を押すか、コードを入力してください。</span><span data-l="en">Once it's installed, come back here and tap “Open and join”, or enter the code.</span></p>
     </div>
   </div>
 </main>
@@ -129,7 +144,7 @@ html[data-os="android"] .st-android { order: -1; }
   if (!ok) {
     document.getElementById('codeBox').hidden = true;
     document.getElementById('bad').hidden = false;
-    openBtn.hidden = true;
+    document.getElementById('actions').hidden = true;
   } else {
     document.getElementById('code').textContent = code;
     var ua = navigator.userAgent;
@@ -138,6 +153,35 @@ html[data-os="android"] .st-android { order: -1; }
     openBtn.href = android
       ? 'intent://join/' + encodeURIComponent(code) + '#Intent;scheme=dosquat;package=app.dosquats;S.browser_fallback_url=' + encodeURIComponent(location.href.split('#')[0] + '#install') + ';end'
       : 'dosquat://join/' + encodeURIComponent(code);
+
+    // アプリが開かなかったとき（まだ入れていない・アプリの中のブラウザに止められた）の案内を出して、そこまで動かす
+    var showFail = function () {
+      var c = document.querySelectorAll('#fail .c');
+      for (var i = 0; i < c.length; i++) c[i].textContent = code;
+      document.getElementById('fail').hidden = false;
+      document.getElementById('install').scrollIntoView({ behavior: 'smooth' });
+    };
+    openBtn.addEventListener('click', function () {
+      // アプリが開くとページが隠れるので、そのときは出さない
+      var left = false;
+      var gone = function () { left = true; };
+      document.addEventListener('visibilitychange', gone);
+      window.addEventListener('pagehide', gone);
+      setTimeout(function () {
+        document.removeEventListener('visibilitychange', gone);
+        window.removeEventListener('pagehide', gone);
+        if (!left && !document.hidden) showFail();
+      }, 2500);
+    });
+    // Android はアプリがないと #install つきでここへ戻ってくる
+    if (location.hash === '#install') showFail();
+    window.addEventListener('hashchange', function () { if (location.hash === '#install') showFail(); });
+
+    // 「アプリを入れる」：iPhone は App Store へ直接。ほかは入れ方の案内まで動かす
+    var os = document.documentElement.getAttribute('data-os');
+    var getBtn = document.getElementById('get');
+    if (os === 'ios') getBtn.href = APPSTORE_URL;
+    else if (os === 'android' && PLAY_URL) getBtn.href = PLAY_URL;
   }
 
   document.getElementById('copy').addEventListener('click', function () {
